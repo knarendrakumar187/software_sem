@@ -91,6 +91,22 @@
         }
 
         /* NAV / TOC */
+        .mobile-nav-toggle {
+            display: none;
+            background: var(--surface);
+            color: var(--accent);
+            padding: 12px 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 101;
+            cursor: pointer;
+        }
+
         .toc {
             background: var(--surface);
             border-bottom: 1px solid var(--border);
@@ -503,8 +519,24 @@
                 font-size: 1.8rem;
             }
 
+            .mobile-nav-toggle {
+                display: block;
+            }
+
             .toc {
+                display: none;
+                flex-direction: column;
+                position: sticky;
+                top: 45px;
+                max-height: 60vh;
+                overflow-y: auto;
                 padding: 12px 16px;
+                border-bottom: 2px solid var(--accent);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+
+            .toc.show {
+                display: flex;
             }
 
             .main {
@@ -529,7 +561,7 @@
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-    <script>mermaid.initialize({startOnLoad:true, theme: "dark"});</script>
+    <script>mermaid.initialize({ startOnLoad: true, theme: "dark" });</script>
 </head>
 
 <body>
@@ -545,23 +577,26 @@
         </div>
     </div>
 
-    <nav class="toc">
-        <a href="#t1">1. Process Models</a>
-        <a href="#t2">2. SRS</a>
-        <a href="#t3">3. Agile & Agility</a>
-        <a href="#t4">4. Requirements</a>
-        <a href="#t5">5. Feasibility</a>
-        <a href="#t6">6. Petri Nets & DD</a>
-        <a href="#t7">7. Architecture</a>
-        <a href="#t8">8. UML Diagrams</a>
-        <a href="#t9">9. Aggregation & Association</a>
-        <a href="#t10">10. White/Black Box Testing</a>
-        <a href="#t11">11. Cyclomatic Complexity</a>
-        <a href="#t12">12. Unit & Integration Testing</a>
-        <a href="#t13">13. Reverse & Forward Engineering</a>
-        <a href="#t14">14. SCM & Change Mgmt</a>
-        <a href="#t15">15. SQA</a>
-        <a href="#t16">16. COCOMO Model</a>
+    <div class="mobile-nav-toggle" onclick="toggleNav()">
+        ☰ Table of Contents
+    </div>
+    <nav class="toc" id="toc">
+        <a href="#t1" onclick="closeNav()">1. Process Models</a>
+        <a href="#t2" onclick="closeNav()">2. SRS</a>
+        <a href="#t3" onclick="closeNav()">3. Agile & Agility</a>
+        <a href="#t4" onclick="closeNav()">4. Requirements</a>
+        <a href="#t5" onclick="closeNav()">5. Feasibility</a>
+        <a href="#t6" onclick="closeNav()">6. Petri Nets & DD</a>
+        <a href="#t7" onclick="closeNav()">7. Architecture</a>
+        <a href="#t8" onclick="closeNav()">8. UML Diagrams</a>
+        <a href="#t9" onclick="closeNav()">9. Aggregation & Association</a>
+        <a href="#t10" onclick="closeNav()">10. White/Black Box Testing</a>
+        <a href="#t11" onclick="closeNav()">11. Cyclomatic Complexity</a>
+        <a href="#t12" onclick="closeNav()">12. Unit & Integration Testing</a>
+        <a href="#t13" onclick="closeNav()">13. Reverse & Forward Engineering</a>
+        <a href="#t14" onclick="closeNav()">14. SCM & Change Mgmt</a>
+        <a href="#t15" onclick="closeNav()">15. SQA</a>
+        <a href="#t16" onclick="closeNav()">16. COCOMO Model</a>
     </nav>
 
     <div class="main">
@@ -700,26 +735,27 @@
                     <div class="section-title"><span class="section-icon">📐</span> 1. Waterfall Model Diagram</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            A[Requirements Phase] --> B[System Design]
-                            B --> C[Implementation/Coding]
-                            C --> D[Testing & Integration]
-                            D --> E[Deployment/Maintenance]
+                        A[Requirements Phase] --> B[System Design]
+                        B --> C[Implementation/Coding]
+                        C --> D[Testing & Integration]
+                        D --> E[Deployment/Maintenance]
                     </div>
                 </div>
 
                 <div class="section">
-                    <div class="section-title"><span class="section-icon">📐</span> 2. Iterative & Incremental Model</div>
+                    <div class="section-title"><span class="section-icon">📐</span> 2. Iterative & Incremental Model
+                    </div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph LR
-                            A((Start)) --> B[Iteration 1]
-                            B --> C[Iteration 2]
-                            C --> D[...]
-                            D --> E[Iteration N]
-                            subgraph "Iteration Cycle"
-                                Req[Req] --> Des[Design] --> Code[Code] --> Test[Test]
-                            end
-                            B -.-> Req
-                            E --> F(((Final Product)))
+                        A((Start)) --> B[Iteration 1]
+                        B --> C[Iteration 2]
+                        C --> D[...]
+                        D --> E[Iteration N]
+                        subgraph "Iteration Cycle"
+                        Req[Req] --> Des[Design] --> Code[Code] --> Test[Test]
+                        end
+                        B -.-> Req
+                        E --> F(((Final Product)))
                     </div>
                 </div>
 
@@ -727,11 +763,11 @@
                     <div class="section-title"><span class="section-icon">📐</span> 3. Spiral Model</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            A((Start)) --> B[1. Planning & Objectives]
-                            B --> C[2. Risk Analysis]
-                            C --> D[3. Engineering/Development]
-                            D --> E[4. Customer Evaluation]
-                            E -->|Next Loop/Spiral| B
+                        A((Start)) --> B[1. Planning & Objectives]
+                        B --> C[2. Risk Analysis]
+                        C --> D[3. Engineering/Development]
+                        D --> E[4. Customer Evaluation]
+                        E -->|Next Loop/Spiral| B
                     </div>
                 </div>
 
@@ -739,11 +775,11 @@
                     <div class="section-title"><span class="section-icon">📐</span> 4. Prototype Model</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            A[Requirements] --> B[Quick Design]
-                            B --> C[Build Prototype]
-                            C --> D[Customer Evaluation]
-                            D -->|Feedback / Refine| B
-                            D -->|Approved| E[Develop Final Product]
+                        A[Requirements] --> B[Quick Design]
+                        B --> C[Build Prototype]
+                        C --> D[Customer Evaluation]
+                        D -->|Feedback / Refine| B
+                        D -->|Approved| E[Develop Final Product]
                     </div>
                 </div>
 
@@ -751,27 +787,28 @@
                     <div class="section-title"><span class="section-icon">📐</span> 5. Agile Model (Scrum)</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph LR
-                            A[Product Backlog] -->|Planning| B(Sprint Backlog)
-                            B --> C{1-4 Week Sprint}
-                            C -->|Daily Standup| C
-                            C --> D[Working Increment]
-                            D -->|Review/Retrospective| A
+                        A[Product Backlog] -->|Planning| B(Sprint Backlog)
+                        B --> C{1-4 Week Sprint}
+                        C -->|Daily Standup| C
+                        C --> D[Working Increment]
+                        D -->|Review/Retrospective| A
                     </div>
                 </div>
 
                 <div class="section">
-                    <div class="section-title"><span class="section-icon">📐</span> 6. RAD (Rapid Application Development)</div>
+                    <div class="section-title"><span class="section-icon">📐</span> 6. RAD (Rapid Application
+                        Development)</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            A[Business Modeling] --> B[Data Modeling]
-                            B --> C[Process Modeling]
-                            C --> D[Application Generation]
-                            D --> E[Testing & Turnover]
-                            style A fill:#0f172a,stroke:#3b82f6
-                            style B fill:#0f172a,stroke:#3b82f6
-                            style C fill:#0f172a,stroke:#3b82f6
-                            style D fill:#0f172a,stroke:#3b82f6
-                            style E fill:#0f172a,stroke:#3b82f6
+                        A[Business Modeling] --> B[Data Modeling]
+                        B --> C[Process Modeling]
+                        C --> D[Application Generation]
+                        D --> E[Testing & Turnover]
+                        style A fill:#0f172a,stroke:#3b82f6
+                        style B fill:#0f172a,stroke:#3b82f6
+                        style C fill:#0f172a,stroke:#3b82f6
+                        style D fill:#0f172a,stroke:#3b82f6
+                        style E fill:#0f172a,stroke:#3b82f6
                     </div>
                 </div>
 
@@ -963,18 +1000,19 @@
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> Cost of Change Graph</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
-xychart-beta
-    title "Cost of Change vs. Time"
-    x-axis "Time (Phases)" ["Req", "Design", "Code", "Test", "Deploy", "Maint"]
-    y-axis "Cost" 0 --> 100
-    line "Traditional (Exponential)" [2, 5, 12, 30, 60, 100]
-    line "Agile (Flat)" [5, 6, 8, 10, 11, 12]
-</div>
-<div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1);">
-<strong>KEY INSIGHT:</strong><br>
-• Traditional: Cost ∝ e^(phase) [Exponential growth]<br>
-• Agile: Cost ≈ constant [Flat curve due to continuous iteration]
-</div>
+                        xychart-beta
+                        title "Cost of Change vs. Time"
+                        x-axis "Time (Phases)" ["Req", "Design", "Code", "Test", "Deploy", "Maint"]
+                        y-axis "Cost" 0 --> 100
+                        line "Traditional (Exponential)" [2, 5, 12, 30, 60, 100]
+                        line "Agile (Flat)" [5, 6, 8, 10, 11, 12]
+                    </div>
+                    <div
+                        style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1);">
+                        <strong>KEY INSIGHT:</strong><br>
+                        • Traditional: Cost ∝ e^(phase) [Exponential growth]<br>
+                        • Agile: Cost ≈ constant [Flat curve due to continuous iteration]
+                    </div>
                 </div>
 
                 <div class="section">
@@ -1354,10 +1392,11 @@ xychart-beta
                     <div class="section-title"><span class="section-icon">📐</span> Petri Net Diagram</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph LR
-                            P1(("Place P1<br>(Request Received)<br>● Token")) -->|Process Req| T1["Transition T1"]
-                            T1 -->|Complete| P2(("Place P2"))
+                        P1(("Place P1<br>(Request Received)<br>● Token")) -->|Process Req| T1["Transition T1"]
+                        T1 -->|Complete| P2(("Place P2"))
                     </div>
-                    <div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
+                    <div
+                        style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
                         <strong>NOTATION:</strong><br>
                         ○ = Place (circle) | ■ = Transition (bar/rectangle)<br>
                         ● = Token in place | → = Arc (directed edge)<br><br>
@@ -1462,9 +1501,9 @@ xychart-beta
                     <div class="section-title"><span class="section-icon">📐</span> Layered Architecture Diagram</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            A["PRESENTATION LAYER (UI)"] -->|User interacts here| B["BUSINESS LOGIC LAYER"]
-                            B -->|Rules and processing| C["DATA ACCESS LAYER (DAO)"]
-                            C -->|DB queries| D[("DATABASE LAYER")]
+                        A["PRESENTATION LAYER (UI)"] -->|User interacts here| B["BUSINESS LOGIC LAYER"]
+                        B -->|Rules and processing| C["DATA ACCESS LAYER (DAO)"]
+                        C -->|DB queries| D[("DATABASE LAYER")]
                     </div>
                     <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
                         <em>Note: Each layer only communicates with the layer directly below it.</em>
@@ -1568,8 +1607,9 @@ xychart-beta
                         exam)</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph LR
-                            STUDENT["STUDENT (EE)"] -- "Rank, Branch, Age,<br>Accommodation,<br>Meal, Gender" --> SFC(("SFC SYSTEM (0)"))
-                            SFC -- "Annual Fee" --> STUDENT
+                        STUDENT["STUDENT (EE)"] -- "Rank, Branch, Age,<br>Accommodation,<br>Meal, Gender" --> SFC(("SFC
+                        SYSTEM (0)"))
+                        SFC -- "Annual Fee" --> STUDENT
                     </div>
                     <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
                         <em>EE = External Entity | (0) = Process 0 (entire system)</em>
@@ -1580,15 +1620,16 @@ xychart-beta
                     <div class="section-title"><span class="section-icon">📐</span> DFD Level 1 — SFC System</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                            STUDENT["STUDENT"] -->|"Rank, Branch, Age,<br>Accommodation, Meal, Gender"| P1(("1.0 Input Data<br>Validation"))
-                            P1 -->|"Valid Inputs"| P2(("2.0 Tuition Fee<br>Calculation"))
-                            D1[/"D1 Fee Table"/] -.->|"Branch Info"| P2
-                            P2 -->|"Base Fee"| P3(("3.0 Discount<br>Calculation"))
-                            STUDENT -.->|"Rank, Gender"| P3
-                            P3 -->|"Discounted Fee"| P4(("4.0 Hostel &<br>Meal Addition"))
-                            STUDENT -.->|"Accommodation, Meal"| P4
-                            P4 --> P5(("5.0 Display<br>Annual Fee"))
-                            P5 -->|"Annual Fee"| STUDENT
+                        STUDENT["STUDENT"] -->|"Rank, Branch, Age,<br>Accommodation, Meal, Gender"| P1(("1.0 Input
+                        Data<br>Validation"))
+                        P1 -->|"Valid Inputs"| P2(("2.0 Tuition Fee<br>Calculation"))
+                        D1[/"D1 Fee Table"/] -.->|"Branch Info"| P2
+                        P2 -->|"Base Fee"| P3(("3.0 Discount<br>Calculation"))
+                        STUDENT -.->|"Rank, Gender"| P3
+                        P3 -->|"Discounted Fee"| P4(("4.0 Hostel &<br>Meal Addition"))
+                        STUDENT -.->|"Accommodation, Meal"| P4
+                        P4 --> P5(("5.0 Display<br>Annual Fee"))
+                        P5 -->|"Annual Fee"| STUDENT
                     </div>
                     <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
                         <em>D1 = Data Store (Fee Table)</em>
@@ -1600,33 +1641,33 @@ xychart-beta
                         (from your exam)</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         classDiagram
-                            class Author {
-                                -int authorId
-                                -String name
-                                -String email
-                                -String nationality
-                                +getAuthorInfo()
-                                +getBooksWritten()
-                                +addBook()
-                            }
-                            class Book {
-                                -int bookId
-                                -String title
-                                -String ISBN
-                                -float price
-                                -String genre
-                                +getBookInfo()
-                                +getAuthors()
-                            }
-                            class BookAuthor {
-                                &lt;&lt;AssociationClass&gt;&gt;
-                                -float royaltyPercentage
-                                -String contributionType
-                                +getRoyalty()
-                            }
-                            Author "1..*" -- "0..*" Book : writes
-                            Author ..> BookAuthor : association
-                            Book ..> BookAuthor : association
+                        class Author {
+                        -int authorId
+                        -String name
+                        -String email
+                        -String nationality
+                        +getAuthorInfo()
+                        +getBooksWritten()
+                        +addBook()
+                        }
+                        class Book {
+                        -int bookId
+                        -String title
+                        -String ISBN
+                        -float price
+                        -String genre
+                        +getBookInfo()
+                        +getAuthors()
+                        }
+                        class BookAuthor {
+                        &lt;&lt;AssociationClass&gt;&gt;
+                        -float royaltyPercentage
+                        -String contributionType
+                        +getRoyalty()
+                        }
+                        Author "1..*" -- "0..*" Book : writes
+                        Author ..> BookAuthor : association
+                        Book ..> BookAuthor : association
                     </div>
                     <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
                         <em>Multiplicity: One author may write 0..* books | One book may have 1..* authors</em>
@@ -1745,12 +1786,13 @@ xychart-beta
                     <div class="section-title"><span class="section-icon">📐</span> UML Relationship Diagram</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         classDiagram
-                            Student --> Course : Association (attends 0..*)
-                            Department o-- Employee : Aggregation (has 1..*)
-                            House *-- Room : Composition (contains 1..*)
-                            Dog --|> Animal : Inheritance (is-a)
+                        Student --> Course : Association (attends 0..*)
+                        Department o-- Employee : Aggregation (has 1..*)
+                        House *-- Room : Composition (contains 1..*)
+                        Dog --|> Animal : Inheritance (is-a)
                     </div>
-                    <div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
+                    <div
+                        style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
                         <strong>NOTATION:</strong><br>
                         ◇ = hollow diamond on "whole" side (Aggregation - weak)<br>
                         ◆ = filled diamond on "whole" side (Composition - strong)<br>
@@ -1894,9 +1936,11 @@ xychart-beta
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> BVA Example — AP Electricity Bill
                     </div>
-                    <div style="padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">
-                        <p><strong style="color: var(--accent3);">BVA for Electricity Bill:</strong> Ranges: 1–50, 50–100, 100–150, 150+</p>
-                        
+                    <div
+                        style="padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">
+                        <p><strong style="color: var(--accent3);">BVA for Electricity Bill:</strong> Ranges: 1–50,
+                            50–100, 100–150, 150+</p>
+
                         <table style="width: 100%; margin-top: 10px; text-align: left; border-collapse: collapse;">
                             <tr style="background: rgba(0,0,0,0.3); border-bottom: 2px solid var(--accent3);">
                                 <th style="padding: 8px;">Units</th>
@@ -1924,10 +1968,13 @@ xychart-beta
                                 <td style="padding: 8px;">150, 151, max</td>
                             </tr>
                         </table>
-                        
-                        <p style="margin-top: 15px;"><strong style="color: var(--accent3);">EP (Equivalence Partitioning):</strong></p>
-                        <p style="margin-top: 5px;"><strong>Valid Classes:</strong> EC1={1..50}, EC2={51..100}, EC3={101..150}, EC4={151+}</p>
-                        <p style="margin-top: 5px;"><strong>Invalid Classes:</strong> EC5={0 or negative}, EC6={non-numeric}</p>
+
+                        <p style="margin-top: 15px;"><strong style="color: var(--accent3);">EP (Equivalence
+                                Partitioning):</strong></p>
+                        <p style="margin-top: 5px;"><strong>Valid Classes:</strong> EC1={1..50}, EC2={51..100},
+                            EC3={101..150}, EC4={151+}</p>
+                        <p style="margin-top: 5px;"><strong>Invalid Classes:</strong> EC5={0 or negative},
+                            EC6={non-numeric}</p>
                     </div>
                 </div>
 
@@ -2031,18 +2078,24 @@ xychart-beta
                         your exam)</div>
                     <div class="formula-box">
                         <p><strong style="color: #fff;">PSEUDOCODE:</strong></p>
-                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; line-height: 1.6;">
+                        <div
+                            style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; line-height: 1.6;">
                             <span class="kw2">1.</span> READ units<br>
                             <span class="kw2">2.</span> IF units &lt;= 50 THEN bill = units * 3.00<br>
                             <span class="kw2">3.</span> ELSE IF units &lt;= 100 THEN bill = 50*3 + (units-50)*3.50<br>
-                            <span class="kw2">4.</span> ELSE IF units &lt;= 150 THEN bill = 50*3 + 50*3.5 + (units-100)*4.75<br>
+                            <span class="kw2">4.</span> ELSE IF units &lt;= 150 THEN bill = 50*3 + 50*3.5 +
+                            (units-100)*4.75<br>
                             <span class="kw2">5.</span> ELSE bill = 50*3 + 50*3.5 + 50*4.75 + (units-150)*6.50<br>
                             <span class="kw2">6.</span> PRINT bill
                         </div>
 
                         <p style="margin-top: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--accent3);">
                             <strong style="color: #fff;">CFG NODES:</strong><br>
-                            <span class="kw2">N1</span>=Read, <span class="kw2">N2</span>=if≤50, <span class="kw2">N3</span>=bill1, <span class="kw2">N4</span>=if≤100, <span class="kw2">N5</span>=bill2, <span class="kw2">N6</span>=if≤150, <span class="kw2">N7</span>=bill3, <span class="kw2">N8</span>=bill4, <span class="kw2">N9</span>=Print
+                            <span class="kw2">N1</span>=Read, <span class="kw2">N2</span>=if≤50, <span
+                                class="kw2">N3</span>=bill1, <span class="kw2">N4</span>=if≤100, <span
+                                class="kw2">N5</span>=bill2, <span class="kw2">N6</span>=if≤150, <span
+                                class="kw2">N7</span>=bill3, <span class="kw2">N8</span>=bill4, <span
+                                class="kw2">N9</span>=Print
                         </p>
 
                         <h4 style="color: var(--accent3); margin-top: 15px;">▶ COUNTING:</h4>
@@ -2053,816 +2106,864 @@ xychart-beta
                         </div>
 
                         <h4 style="color: var(--accent3); margin-top: 15px;">▶ CYCLOMATIC COMPLEXITY FORMULAS:</h4>
-                        <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
-                            <p><strong style="color: #fff;">FORMULA 1:</strong> <span class="f">V(G) = E - N + 2</span> = 12 - 9 + 2 = <strong style="color: #fff; font-size: 1.1em;">5</strong></p>
-                            <p><strong style="color: #fff;">FORMULA 2:</strong> <span class="f">V(G) = P + 1</span> = 3 + 1 = <strong style="color: #fff; font-size: 1.1em;">4</strong> <em style="color: var(--muted);">(some may count as 4)</em></p>
-                            <p><strong style="color: #fff;">FORMULA 3:</strong> Count regions in graph = <strong style="color: #fff; font-size: 1.1em;">4 or 5</strong></p>
+                        <div
+                            style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                            <p><strong style="color: #fff;">FORMULA 1:</strong> <span class="f">V(G) = E - N + 2</span>
+                                = 12 - 9 + 2 = <strong style="color: #fff; font-size: 1.1em;">5</strong></p>
+                            <p><strong style="color: #fff;">FORMULA 2:</strong> <span class="f">V(G) = P + 1</span> = 3
+                                + 1 = <strong style="color: #fff; font-size: 1.1em;">4</strong> <em
+                                    style="color: var(--muted);">(some may count as 4)</em></p>
+                            <p><strong style="color: #fff;">FORMULA 3:</strong> Count regions in graph = <strong
+                                    style="color: #fff; font-size: 1.1em;">4 or 5</strong></p>
                         </div>
 
-                        <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
-                            <strong style="color: #fff;">✅ ANSWER:</strong> <span class="kw2">V(G) = 4</span> (or 5 depending on CFG construction)
+                        <div
+                            style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
+                            <strong style="color: #fff;">✅ ANSWER:</strong> <span class="kw2">V(G) = 4</span> (or 5
+                            depending on CFG construction)
                         </div>
 
                         <h4 style="color: var(--accent3); margin-top: 15px;">▶ INDEPENDENT PATHS:</h4>
                         <ul style="list-style-type: none; padding-left: 0; margin-left: 15px;">
-                            <li><strong style="color: #fff;">Path 1:</strong> N1 → N2(T) → N3 → N9 &nbsp;<em style="color: var(--muted);">[units ≤ 50]</em></li>
-                            <li><strong style="color: #fff;">Path 2:</strong> N1 → N2(F) → N4(T) → N5 → N9 &nbsp;<em style="color: var(--muted);">[50 &lt; units ≤ 100]</em></li>
-                            <li><strong style="color: #fff;">Path 3:</strong> N1 → N2(F) → N4(F) → N6(T) → N7 → N9 &nbsp;<em style="color: var(--muted);">[100 &lt; units ≤ 150]</em></li>
-                            <li><strong style="color: #fff;">Path 4:</strong> N1 → N2(F) → N4(F) → N6(F) → N8 → N9 &nbsp;<em style="color: var(--muted);">[units &gt; 150]</em></li>
+                            <li><strong style="color: #fff;">Path 1:</strong> N1 → N2(T) → N3 → N9 &nbsp;<em
+                                    style="color: var(--muted);">[units ≤ 50]</em></li>
+                            <li><strong style="color: #fff;">Path 2:</strong> N1 → N2(F) → N4(T) → N5 → N9 &nbsp;<em
+                                    style="color: var(--muted);">[50 &lt; units ≤ 100]</em></li>
+                            <li><strong style="color: #fff;">Path 3:</strong> N1 → N2(F) → N4(F) → N6(T) → N7 → N9
+                                &nbsp;<em style="color: var(--muted);">[100 &lt; units ≤ 150]</em></li>
+                            <li><strong style="color: #fff;">Path 4:</strong> N1 → N2(F) → N4(F) → N6(F) → N8 → N9
+                                &nbsp;<em style="color: var(--muted);">[units &gt; 150]</em></li>
                         </ul>
                     </div>
-                    </div>
+                </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📐</span> CFG for Electricity Bill</div>
-                        <div class="mermaid" style="text-align: center; padding: 20px;">
-                            graph TD
-                                N1["N1: READ units"] --> N2{"N2: units <= 50?"}
-                                N2 -- T --> N3["N3: bill = units*3"]
-                                N2 -- F --> N4{"N4: units <= 100?"}
-                                N4 -- T --> N5["N5: bill = 150+(u-50)*3.5"]
-                                N4 -- F --> N6{"N6: units <= 150?"}
-                                N6 -- T --> N7["N7: bill = 325+(u-100)*4.75"]
-                                N6 -- F --> N8["N8: bill = 562.5+(u-150)*6.50"]
-                                N3 --> N9["N9: PRINT bill"]
-                                N5 --> N9
-                                N7 --> N9
-                                N8 --> N9
-                        </div>
-                        <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
-                            <em>Edges (E) = 12, Nodes (N) = 9 &nbsp; | &nbsp; V(G) = 12 - 9 + 2 = 5</em>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> CFG for Electricity Bill</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                        N1["N1: READ units"] --> N2{"N2: units <= 50?"} N2 -- T --> N3["N3: bill = units*3"]
+                            N2 -- F --> N4{"N4: units <= 100?"} N4 -- T --> N5["N5: bill = 150+(u-50)*3.5"]
+                                N4 -- F --> N6{"N6: units <= 150?"} N6 -- T --> N7["N7: bill = 325+(u-100)*4.75"]
+                                    N6 -- F --> N8["N8: bill = 562.5+(u-150)*6.50"]
+                                    N3 --> N9["N9: PRINT bill"]
+                                    N5 --> N9
+                                    N7 --> N9
+                                    N8 --> N9
+                    </div>
+                    <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                        <em>Edges (E) = 12, Nodes (N) = 9 &nbsp; | &nbsp; V(G) = 12 - 9 + 2 = 5</em>
+                    </p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p><b>V(G) = E − N + 2</b> → Remember: <span class="mnemonic">"Every Node has 2"</span></p>
+                        <p><b>Quick method:</b> Count IF/WHILE/FOR/SWITCH → Add 1 → That's V(G)</p>
+                        <p>3 IFs → V(G) = 3+1 = 4 ✓</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>Appears in EVERY paper:</strong> Set 1 Q5, Set 2 Q5, Arrear Q1,
+                        CSE306 Q3. Always asks you to: (1) Write pseudocode, (2) Draw CFG, (3) Compute V(G), (4)
+                        List independent paths. Practice the grading system pseudocode — it's the favorite scenario!
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Write pseudocode for a grade calculator (≥90=O,
+                        ≥80=A+, ≥70=A, ≥60=B, ≥50=C, ≥40=D, else F). Draw its CFG and compute cyclomatic complexity.
+                        List all independent paths. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 12 ===== -->
+        <div class="topic" id="t12">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">12</div>
+                <div>
+                    <div class="topic-title">Unit Testing & Integration Testing</div>
+                    <div class="topic-tags">
+                        <span class="tag def">DEFINITIONS</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Unit Testing</h3>
+                        <p><span class="kw">Unit Testing</span> is the testing of the <span class="kw">smallest
+                                testable unit</span> of a program (a function, method, or class) in isolation. Done
+                            by developers using white-box techniques.</p>
+                        <ul>
+                            <li>Tests individual modules independently</li>
+                            <li>Uses <span class="kw">stubs</span> (replacements for called modules) and <span
+                                    class="kw">drivers</span> (replacements for calling modules)</li>
+                            <li>Goal: Verify each unit behaves as specified</li>
+                            <li>Tools: JUnit, NUnit, PyTest</li>
+                        </ul>
+
+                        <h3>Integration Testing</h3>
+                        <p><span class="kw">Integration Testing</span> tests how units <span class="kw">work
+                                together</span> when combined. Detects interface errors between modules.</p>
+
+                        <h4>Integration Approaches:</h4>
+                        <ul>
+                            <li><span class="kw">Big Bang</span> — All modules integrated at once; difficult to
+                                isolate errors</li>
+                            <li><span class="kw">Top-Down</span> — Start from main module, integrate downward using
+                                stubs</li>
+                            <li><span class="kw">Bottom-Up</span> — Start from leaf modules, integrate upward using
+                                drivers</li>
+                            <li><span class="kw">Sandwich (Hybrid)</span> — Combine top-down and bottom-up</li>
+                        </ul>
+
+                        <h4>Testing Levels (in order)</h4>
+                        <ol>
+                            <li><span class="kw">Unit Testing</span> — Test individual modules</li>
+                            <li><span class="kw">Integration Testing</span> — Test combined modules</li>
+                            <li><span class="kw">System Testing</span> — Test entire system</li>
+                            <li><span class="kw">Acceptance Testing</span> — User validates the system (Alpha &
+                                Beta)</li>
+                        </ol>
+
+                        <h4>Alpha vs Beta Testing</h4>
+                        <table>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Alpha Testing</th>
+                                <th>Beta Testing</th>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td>Developer's site</td>
+                                <td>Customer's site</td>
+                            </tr>
+                            <tr>
+                                <td>Testers</td>
+                                <td>Internal testers</td>
+                                <td>Real end users</td>
+                            </tr>
+                            <tr>
+                                <td>Environment</td>
+                                <td>Controlled/simulated</td>
+                                <td>Real-world</td>
+                            </tr>
+                            <tr>
+                                <td>Purpose</td>
+                                <td>Find critical bugs</td>
+                                <td>Real-world validation</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>Testing Order = <span class="mnemonic">U I S A</span></p>
+                        <p><b>U</b>nit → <b>I</b>ntegration → <b>S</b>ystem → <b>A</b>cceptance</p>
+                        <p style="margin-top:8px"><em>"Unicorns Integrate Systems Anywhere"</em></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Compare and contrast Alpha, Beta, and Acceptance
+                        Testing in terms of objectives, stakeholders, and environments. Discuss which type is most
+                        critical for a mission-critical banking application. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 13 ===== -->
+        <div class="topic" id="t13">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">13</div>
+                <div>
+                    <div class="topic-title">Reverse Engineering & Forward Engineering</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 ARREAR Q3</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Reverse Engineering & Forward Engineering</h3>
+
+                        <h4>Forward Engineering (Normal Process)</h4>
+                        <p>The traditional process: from <span class="kw">requirements → design → implementation →
+                                product</span>.</p>
+                        <ul>
+                            <li>Goes from high-level abstraction to low-level implementation</li>
+                            <li>Normal software development lifecycle</li>
+                        </ul>
+
+                        <h4>Reverse Engineering</h4>
+                        <p><span class="kw">Reverse Engineering</span> is the process of analyzing an existing
+                            software system to <span class="kw">extract design/requirements</span> from the code. It
+                            goes from implementation back to design and requirements.</p>
+
+                        <h4>Why is Software Reengineering Necessary?</h4>
+                        <ul>
+                            <li>Legacy systems that lack documentation</li>
+                            <li>Need to <span class="kw">understand code</span> written by others or long ago</li>
+                            <li>Migration to new platforms/technologies</li>
+                            <li>Improving <span class="kw">maintainability</span> and performance</li>
+                            <li>Reducing technical debt</li>
+                        </ul>
+
+                        <h4>Steps in Software Reengineering</h4>
+                        <ol>
+                            <li><span class="kw">Inventory Analysis</span> — Identify all programs to be
+                                reengineered</li>
+                            <li><span class="kw">Document Restructuring</span> — Create missing or update outdated
+                                documentation</li>
+                            <li><span class="kw">Reverse Engineering</span> — Extract design from existing code</li>
+                            <li><span class="kw">Code Restructuring</span> — Reorganize/rewrite code for better
+                                maintainability</li>
+                            <li><span class="kw">Data Restructuring</span> — Normalize and migrate data</li>
+                            <li><span class="kw">Forward Engineering</span> — Rebuild with new design and modern
+                                tools</li>
+                        </ol>
+
+                        <h4>Refactoring</h4>
+                        <p><span class="kw">Refactoring</span> is improving the internal structure of code without
+                            changing its external behavior. It improves readability, reduces complexity, and removes
+                            code smells.</p>
+                        <ul>
+                            <li>Examples: Rename variables, Extract method, Remove duplicate code</li>
+                            <li>Not a rewrite — same functionality, better structure</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> Reengineering Process Diagram
+                    </div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                        subgraph "FORWARD ENGINEERING (Normal)"
+                        Req[Requirements] --> Des[Design]
+                        Des --> Imp[Implementation]
+                        Imp --> Prod[Product]
+                        end
+
+                        subgraph "REVERSE ENGINEERING"
+                        Prod2[Product] -.-> CodeA[Code Analysis]
+                        CodeA -.-> DesR[Design Recovery]
+                        DesR -.-> Req2[Requirements]
+                        end
+
+                        subgraph "REENGINEERING (Full Cycle)"
+                        A[Existing Code] ==>|Reverse Engineering| B[Recovered Design/Requirements]
+                        B ==>|Restructuring & Improvement| C[New/Better Design]
+                        C ==>|Forward Engineering| D[Improved Software Product]
+                        end
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Why is software reengineering necessary? Explain
+                        in detail the steps involved in software reengineering with a diagram. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 14 ===== -->
+        <div class="topic" id="t14">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">14</div>
+                <div>
+                    <div class="topic-title">Software Configuration Management (SCM) & Change Management</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 CSE306 Q6</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">SCM (Software Configuration Management)</span> is the discipline of tracking
+                        and controlling changes in software. It ensures the integrity and traceability of software
+                        throughout its lifecycle.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Software Configuration Management (SCM)</h3>
+
+                        <h4>Definition</h4>
+                        <p>SCM is the process of <span class="kw">identifying, organizing, and controlling</span>
+                            modifications to the software system throughout the SDLC. It ensures that changes are
+                            made in an orderly manner.</p>
+
+                        <h4>SCM Activities</h4>
+
+                        <h4>1. Configuration Identification</h4>
+                        <ul>
+                            <li>Identify and label all <span class="kw">Software Configuration Items (SCIs)</span>
+                            </li>
+                            <li>SCIs include: source code, test cases, documentation, executables</li>
+                            <li>Each item gets a unique baseline version number</li>
+                        </ul>
+
+                        <h4>2. Version Control</h4>
+                        <ul>
+                            <li>Track all <span class="kw">versions and revisions</span> of each SCI</li>
+                            <li>Tools: <span class="kw">Git, SVN, CVS, Mercurial</span></li>
+                            <li>Enables rollback to previous versions</li>
+                        </ul>
+
+                        <h4>3. Change Control</h4>
+                        <ul>
+                            <li>Formal process to evaluate, approve, and implement changes</li>
+                            <li>Steps: Change Request → Impact Analysis → Approval → Implementation → Verification
+                            </li>
+                            <li>Managed by <span class="kw">Change Control Board (CCB)</span></li>
+                        </ul>
+
+                        <h4>4. Configuration Audit</h4>
+                        <ul>
+                            <li>Verify that the software matches its documentation and requirements</li>
+                            <li><span class="kw">Functional audit</span> — checks performance; <span class="kw">Physical
+                                    audit</span> — checks completeness</li>
+                        </ul>
+
+                        <h4>5. Reporting / Status Accounting</h4>
+                        <ul>
+                            <li>Maintain records of all SCM activities</li>
+                            <li>Provides visibility into what changed, when, and by whom</li>
+                        </ul>
+
+                        <h4>Change Management Process</h4>
+                        <ol>
+                            <li>Change request submitted</li>
+                            <li>CCB evaluates impact (cost, schedule, risk)</li>
+                            <li>Approved/Rejected decision</li>
+                            <li>If approved: Implement, test, and deploy</li>
+                            <li>Update documentation and baseline</li>
+                        </ol>
+
+                        <h4>Importance of SCM in Project Development Lifecycle</h4>
+                        <ul>
+                            <li>Prevents <span class="kw">unauthorized changes</span></li>
+                            <li>Ensures <span class="kw">traceability</span> — every change tracked</li>
+                            <li>Facilitates <span class="kw">parallel development</span> (branching/merging)</li>
+                            <li>Supports <span class="kw">disaster recovery</span> through version history</li>
+                            <li>Improves team collaboration and reduces conflicts</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>SCM Activities = <span class="mnemonic">I V C A R</span></p>
+                        <p><b>I</b>dentification · <b>V</b>ersion Control · <b>C</b>hange Control · <b>A</b>udit ·
+                            <b>R</b>eporting
+                        </p>
+                        <p style="margin-top:8px"><em>"I Version Code And Report"</em></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>CSE306 Q6 (10 marks, 2025):</strong> "Discuss the role and
+                        importance of SCM in ensuring successful management of software projects. How does SCM
+                        support version control, change control, and reporting in a project development lifecycle?"
+                        — Write all 5 activities in detail + change management steps.</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Explain the five activities of Software
+                        Configuration Management with examples. How does Change Control Board (CCB) help in managing
+                        changes? [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 15 ===== -->
+        <div class="topic" id="t15">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">15</div>
+                <div>
+                    <div class="topic-title">Software Quality Assurance (SQA)</div>
+                    <div class="topic-tags">
+                        <span class="tag def">DEFINITIONS</span>
+                        <span class="tag hot">HOT TOPIC</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">SQA (Software Quality Assurance)</span> is a planned and systematic set of
+                        activities to ensure that the software development process and products conform to standards
+                        and meet user requirements. It is <em>proactive</em> — preventing defects, not just finding
+                        them.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Software Quality Assurance (SQA)</h3>
+
+                        <h4>Definition</h4>
+                        <p>SQA is a set of activities that ensures the <span class="kw">processes and
+                                products</span> used in software development consistently meet defined quality
+                            standards.</p>
+
+                        <h4>SQA vs Testing</h4>
+                        <table>
+                            <tr>
+                                <th>SQA</th>
+                                <th>Testing</th>
+                            </tr>
+                            <tr>
+                                <td>Process-oriented</td>
+                                <td>Product-oriented</td>
+                            </tr>
+                            <tr>
+                                <td>Preventive (proactive)</td>
+                                <td>Reactive (finds defects)</td>
+                            </tr>
+                            <tr>
+                                <td>Throughout SDLC</td>
+                                <td>Mainly after coding</td>
+                            </tr>
+                            <tr>
+                                <td>Done by QA team</td>
+                                <td>Done by test team</td>
+                            </tr>
+                        </table>
+
+                        <h4>SQA Activities</h4>
+                        <ul>
+                            <li><span class="kw">SQA Plan</span> — Define quality goals, standards, and activities
+                            </li>
+                            <li><span class="kw">Process Definition</span> — Define and enforce standard development
+                                processes</li>
+                            <li><span class="kw">Formal Technical Reviews (FTR)</span> — Inspect code, design,
+                                requirements for errors</li>
+                            <li><span class="kw">Software Testing</span> — Systematic testing of all levels</li>
+                            <li><span class="kw">Error Collection and Analysis</span> — Track, analyze, and prevent
+                                recurrence of defects</li>
+                            <li><span class="kw">Software Metrics</span> — Measure quality quantitatively (defect
+                                density, code coverage)</li>
+                            <li><span class="kw">Audits</span> — Verify compliance with processes and standards</li>
+                        </ul>
+
+                        <h4>Software Quality Attributes (ISO 25010)</h4>
+                        <ul>
+                            <li><span class="kw">Functionality</span> — Does it do what it should?</li>
+                            <li><span class="kw">Reliability</span> — Does it work consistently?</li>
+                            <li><span class="kw">Usability</span> — Is it easy to use?</li>
+                            <li><span class="kw">Efficiency</span> — Does it perform well?</li>
+                            <li><span class="kw">Maintainability</span> — Can it be easily changed?</li>
+                            <li><span class="kw">Portability</span> — Can it run on different platforms?</li>
+                        </ul>
+
+                        <h4>CMM Levels (Capability Maturity Model)</h4>
+                        <table>
+                            <tr>
+                                <th>Level</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>Initial</td>
+                                <td>Chaotic, ad-hoc processes</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>Managed</td>
+                                <td>Basic project management</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Defined</td>
+                                <td>Documented and standardized</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>Quantitatively Managed</td>
+                                <td>Measured and controlled</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Optimizing</td>
+                                <td>Continuous improvement</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>SQA is <b>PROCESS</b>-oriented; Testing is <b>PRODUCT</b>-oriented</p>
+                        <p>Quality Attributes = <span class="mnemonic">F R U E M P</span></p>
+                        <p><b>F</b>unctionality · <b>R</b>eliability · <b>U</b>sability · <b>E</b>fficiency ·
+                            <b>M</b>aintainability · <b>P</b>ortability
                         </p>
                     </div>
+                </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
-                        <div class="trick-box">
-                            <p><b>V(G) = E − N + 2</b> → Remember: <span class="mnemonic">"Every Node has 2"</span></p>
-                            <p><b>Quick method:</b> Count IF/WHILE/FOR/SWITCH → Add 1 → That's V(G)</p>
-                            <p>3 IFs → V(G) = 3+1 = 4 ✓</p>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
-                        <div class="insight-box"><strong>Appears in EVERY paper:</strong> Set 1 Q5, Set 2 Q5, Arrear Q1,
-                            CSE306 Q3. Always asks you to: (1) Write pseudocode, (2) Draw CFG, (3) Compute V(G), (4)
-                            List independent paths. Practice the grading system pseudocode — it's the favorite scenario!
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> Write pseudocode for a grade calculator (≥90=O,
-                            ≥80=A+, ≥70=A, ≥60=B, ≥50=C, ≥40=D, else F). Draw its CFG and compute cyclomatic complexity.
-                            List all independent paths. [10 marks]</div>
-                    </div>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> What is Software Quality Assurance? Explain the
+                        SQA activities and distinguish SQA from Software Testing. List the software quality
+                        attributes as per ISO 25010. [10 marks]</div>
                 </div>
             </div>
+        </div>
 
-            <!-- ===== TOPIC 12 ===== -->
-            <div class="topic" id="t12">
-                <div class="topic-header" onclick="toggle(this)">
-                    <div class="topic-num">12</div>
-                    <div>
-                        <div class="topic-title">Unit Testing & Integration Testing</div>
-                        <div class="topic-tags">
-                            <span class="tag def">DEFINITIONS</span>
-                            <span class="tag dia">DIAGRAM</span>
-                        </div>
-                    </div>
-                    <div class="expand-icon">▼</div>
-                </div>
-                <div class="topic-body">
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
-                        <div class="exam-box">
-                            <h3>Unit Testing</h3>
-                            <p><span class="kw">Unit Testing</span> is the testing of the <span class="kw">smallest
-                                    testable unit</span> of a program (a function, method, or class) in isolation. Done
-                                by developers using white-box techniques.</p>
-                            <ul>
-                                <li>Tests individual modules independently</li>
-                                <li>Uses <span class="kw">stubs</span> (replacements for called modules) and <span
-                                        class="kw">drivers</span> (replacements for calling modules)</li>
-                                <li>Goal: Verify each unit behaves as specified</li>
-                                <li>Tools: JUnit, NUnit, PyTest</li>
-                            </ul>
-
-                            <h3>Integration Testing</h3>
-                            <p><span class="kw">Integration Testing</span> tests how units <span class="kw">work
-                                    together</span> when combined. Detects interface errors between modules.</p>
-
-                            <h4>Integration Approaches:</h4>
-                            <ul>
-                                <li><span class="kw">Big Bang</span> — All modules integrated at once; difficult to
-                                    isolate errors</li>
-                                <li><span class="kw">Top-Down</span> — Start from main module, integrate downward using
-                                    stubs</li>
-                                <li><span class="kw">Bottom-Up</span> — Start from leaf modules, integrate upward using
-                                    drivers</li>
-                                <li><span class="kw">Sandwich (Hybrid)</span> — Combine top-down and bottom-up</li>
-                            </ul>
-
-                            <h4>Testing Levels (in order)</h4>
-                            <ol>
-                                <li><span class="kw">Unit Testing</span> — Test individual modules</li>
-                                <li><span class="kw">Integration Testing</span> — Test combined modules</li>
-                                <li><span class="kw">System Testing</span> — Test entire system</li>
-                                <li><span class="kw">Acceptance Testing</span> — User validates the system (Alpha &
-                                    Beta)</li>
-                            </ol>
-
-                            <h4>Alpha vs Beta Testing</h4>
-                            <table>
-                                <tr>
-                                    <th>Feature</th>
-                                    <th>Alpha Testing</th>
-                                    <th>Beta Testing</th>
-                                </tr>
-                                <tr>
-                                    <td>Location</td>
-                                    <td>Developer's site</td>
-                                    <td>Customer's site</td>
-                                </tr>
-                                <tr>
-                                    <td>Testers</td>
-                                    <td>Internal testers</td>
-                                    <td>Real end users</td>
-                                </tr>
-                                <tr>
-                                    <td>Environment</td>
-                                    <td>Controlled/simulated</td>
-                                    <td>Real-world</td>
-                                </tr>
-                                <tr>
-                                    <td>Purpose</td>
-                                    <td>Find critical bugs</td>
-                                    <td>Real-world validation</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
-                        <div class="trick-box">
-                            <p>Testing Order = <span class="mnemonic">U I S A</span></p>
-                            <p><b>U</b>nit → <b>I</b>ntegration → <b>S</b>ystem → <b>A</b>cceptance</p>
-                            <p style="margin-top:8px"><em>"Unicorns Integrate Systems Anywhere"</em></p>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> Compare and contrast Alpha, Beta, and Acceptance
-                            Testing in terms of objectives, stakeholders, and environments. Discuss which type is most
-                            critical for a mission-critical banking application. [10 marks]</div>
+        <!-- ===== TOPIC 16 ===== -->
+        <div class="topic" id="t16">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">16</div>
+                <div>
+                    <div class="topic-title">COCOMO Model (Basic, Intermediate, Detailed)</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 EVERY PAPER — Numerical</span>
+                        <span class="tag num">NUMERICAL</span>
                     </div>
                 </div>
+                <div class="expand-icon">▼</div>
             </div>
+            <div class="topic-body">
 
-            <!-- ===== TOPIC 13 ===== -->
-            <div class="topic" id="t13">
-                <div class="topic-header" onclick="toggle(this)">
-                    <div class="topic-num">13</div>
-                    <div>
-                        <div class="topic-title">Reverse Engineering & Forward Engineering</div>
-                        <div class="topic-tags">
-                            <span class="tag hot">🔥 ARREAR Q3</span>
-                            <span class="tag def">DEFINITIONS</span>
-                        </div>
-                    </div>
-                    <div class="expand-icon">▼</div>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">COCOMO (Constructive Cost Model)</span> is a software cost estimation model
+                        proposed by Barry Boehm (1981). It estimates <span class="kw">effort (person-months)</span>
+                        and <span class="kw">development time</span> based on software size (KLOC).</p>
                 </div>
-                <div class="topic-body">
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
-                        <div class="exam-box">
-                            <h3>Reverse Engineering & Forward Engineering</h3>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>COCOMO Model</h3>
 
-                            <h4>Forward Engineering (Normal Process)</h4>
-                            <p>The traditional process: from <span class="kw">requirements → design → implementation →
-                                    product</span>.</p>
-                            <ul>
-                                <li>Goes from high-level abstraction to low-level implementation</li>
-                                <li>Normal software development lifecycle</li>
-                            </ul>
+                        <h4>Project Type Categories</h4>
+                        <table>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                            <tr>
+                                <td><span class="kw">Organic</span></td>
+                                <td>Small, well-understood, familiar team</td>
+                                <td>Payroll system</td>
+                            </tr>
+                            <tr>
+                                <td><span class="kw">Semi-Detached</span></td>
+                                <td>Medium, mixed experience team</td>
+                                <td>Compiler, DB system</td>
+                            </tr>
+                            <tr>
+                                <td><span class="kw">Embedded</span></td>
+                                <td>Complex, tight constraints, new tech</td>
+                                <td>Real-time OS, Flight control</td>
+                            </tr>
+                        </table>
 
-                            <h4>Reverse Engineering</h4>
-                            <p><span class="kw">Reverse Engineering</span> is the process of analyzing an existing
-                                software system to <span class="kw">extract design/requirements</span> from the code. It
-                                goes from implementation back to design and requirements.</p>
+                        <h3>1. Basic COCOMO</h3>
+                        <p>Uses only size (KLOC) to estimate effort.</p>
+                        <h4>Formulas:</h4>
+                        <ul>
+                            <li><span class="kw">Effort (E) = a × (KLOC)^b &nbsp;person-months</span></li>
+                            <li><span class="kw">Development Time (D) = c × E^d &nbsp;months</span></li>
+                            <li><span class="kw">People Required = E / D</span></li>
+                            <li><span class="kw">Productivity = KLOC / E</span></li>
+                        </ul>
+                        <table>
+                            <tr>
+                                <th>Project</th>
+                                <th>a</th>
+                                <th>b</th>
+                                <th>c</th>
+                                <th>d</th>
+                            </tr>
+                            <tr>
+                                <td>Organic</td>
+                                <td>2.4</td>
+                                <td>1.05</td>
+                                <td>2.5</td>
+                                <td>0.38</td>
+                            </tr>
+                            <tr>
+                                <td>Semi-Detached</td>
+                                <td>3.0</td>
+                                <td>1.12</td>
+                                <td>2.5</td>
+                                <td>0.35</td>
+                            </tr>
+                            <tr>
+                                <td>Embedded</td>
+                                <td>3.6</td>
+                                <td>1.20</td>
+                                <td>2.5</td>
+                                <td>0.32</td>
+                            </tr>
+                        </table>
 
-                            <h4>Why is Software Reengineering Necessary?</h4>
-                            <ul>
-                                <li>Legacy systems that lack documentation</li>
-                                <li>Need to <span class="kw">understand code</span> written by others or long ago</li>
-                                <li>Migration to new platforms/technologies</li>
-                                <li>Improving <span class="kw">maintainability</span> and performance</li>
-                                <li>Reducing technical debt</li>
-                            </ul>
+                        <h3>2. Intermediate COCOMO</h3>
+                        <p>Adds <span class="kw">15 cost drivers (EAF)</span> to refine the estimate.</p>
+                        <ul>
+                            <li><span class="kw">E = a × (KLOC)^b × EAF</span></li>
+                            <li>EAF = Product of all 15 cost driver ratings</li>
+                        </ul>
+                        <p>Cost drivers cover: Product attributes (reliability, complexity), Computer attributes
+                            (execution time), Personnel attributes (analyst capability, experience), Project
+                            attributes (modern tools, schedule)</p>
 
-                            <h4>Steps in Software Reengineering</h4>
-                            <ol>
-                                <li><span class="kw">Inventory Analysis</span> — Identify all programs to be
-                                    reengineered</li>
-                                <li><span class="kw">Document Restructuring</span> — Create missing or update outdated
-                                    documentation</li>
-                                <li><span class="kw">Reverse Engineering</span> — Extract design from existing code</li>
-                                <li><span class="kw">Code Restructuring</span> — Reorganize/rewrite code for better
-                                    maintainability</li>
-                                <li><span class="kw">Data Restructuring</span> — Normalize and migrate data</li>
-                                <li><span class="kw">Forward Engineering</span> — Rebuild with new design and modern
-                                    tools</li>
-                            </ol>
-
-                            <h4>Refactoring</h4>
-                            <p><span class="kw">Refactoring</span> is improving the internal structure of code without
-                                changing its external behavior. It improves readability, reduces complexity, and removes
-                                code smells.</p>
-                            <ul>
-                                <li>Examples: Rename variables, Extract method, Remove duplicate code</li>
-                                <li>Not a rewrite — same functionality, better structure</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📐</span> Reengineering Process Diagram
-                        </div>
-                        <div class="mermaid" style="text-align: center; padding: 20px;">
-                            graph TD
-                                subgraph "FORWARD ENGINEERING (Normal)"
-                                    Req[Requirements] --> Des[Design]
-                                    Des --> Imp[Implementation]
-                                    Imp --> Prod[Product]
-                                end
-                                
-                                subgraph "REVERSE ENGINEERING"
-                                    Prod2[Product] -.-> CodeA[Code Analysis]
-                                    CodeA -.-> DesR[Design Recovery]
-                                    DesR -.-> Req2[Requirements]
-                                end
-                                
-                                subgraph "REENGINEERING (Full Cycle)"
-                                    A[Existing Code] ==>|Reverse Engineering| B[Recovered Design/Requirements]
-                                    B ==>|Restructuring & Improvement| C[New/Better Design]
-                                    C ==>|Forward Engineering| D[Improved Software Product]
-                                end
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> Why is software reengineering necessary? Explain
-                            in detail the steps involved in software reengineering with a diagram. [10 marks]</div>
+                        <h3>3. Detailed COCOMO</h3>
+                        <p>Applies Intermediate COCOMO separately to each <span class="kw">phase</span>
+                            (requirements, design, coding, testing).</p>
+                        <ul>
+                            <li>Most accurate but most complex</li>
+                            <li>Phase-specific effort multipliers used</li>
+                        </ul>
                     </div>
                 </div>
-            </div>
 
-            <!-- ===== TOPIC 14 ===== -->
-            <div class="topic" id="t14">
-                <div class="topic-header" onclick="toggle(this)">
-                    <div class="topic-num">14</div>
-                    <div>
-                        <div class="topic-title">Software Configuration Management (SCM) & Change Management</div>
-                        <div class="topic-tags">
-                            <span class="tag hot">🔥 CSE306 Q6</span>
-                            <span class="tag def">DEFINITIONS</span>
-                        </div>
-                    </div>
-                    <div class="expand-icon">▼</div>
-                </div>
-                <div class="topic-body">
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
-                        <p><span class="kw">SCM (Software Configuration Management)</span> is the discipline of tracking
-                            and controlling changes in software. It ensures the integrity and traceability of software
-                            throughout its lifecycle.</p>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
-                        <div class="exam-box">
-                            <h3>Software Configuration Management (SCM)</h3>
-
-                            <h4>Definition</h4>
-                            <p>SCM is the process of <span class="kw">identifying, organizing, and controlling</span>
-                                modifications to the software system throughout the SDLC. It ensures that changes are
-                                made in an orderly manner.</p>
-
-                            <h4>SCM Activities</h4>
-
-                            <h4>1. Configuration Identification</h4>
-                            <ul>
-                                <li>Identify and label all <span class="kw">Software Configuration Items (SCIs)</span>
-                                </li>
-                                <li>SCIs include: source code, test cases, documentation, executables</li>
-                                <li>Each item gets a unique baseline version number</li>
-                            </ul>
-
-                            <h4>2. Version Control</h4>
-                            <ul>
-                                <li>Track all <span class="kw">versions and revisions</span> of each SCI</li>
-                                <li>Tools: <span class="kw">Git, SVN, CVS, Mercurial</span></li>
-                                <li>Enables rollback to previous versions</li>
-                            </ul>
-
-                            <h4>3. Change Control</h4>
-                            <ul>
-                                <li>Formal process to evaluate, approve, and implement changes</li>
-                                <li>Steps: Change Request → Impact Analysis → Approval → Implementation → Verification
-                                </li>
-                                <li>Managed by <span class="kw">Change Control Board (CCB)</span></li>
-                            </ul>
-
-                            <h4>4. Configuration Audit</h4>
-                            <ul>
-                                <li>Verify that the software matches its documentation and requirements</li>
-                                <li><span class="kw">Functional audit</span> — checks performance; <span
-                                        class="kw">Physical audit</span> — checks completeness</li>
-                            </ul>
-
-                            <h4>5. Reporting / Status Accounting</h4>
-                            <ul>
-                                <li>Maintain records of all SCM activities</li>
-                                <li>Provides visibility into what changed, when, and by whom</li>
-                            </ul>
-
-                            <h4>Change Management Process</h4>
-                            <ol>
-                                <li>Change request submitted</li>
-                                <li>CCB evaluates impact (cost, schedule, risk)</li>
-                                <li>Approved/Rejected decision</li>
-                                <li>If approved: Implement, test, and deploy</li>
-                                <li>Update documentation and baseline</li>
-                            </ol>
-
-                            <h4>Importance of SCM in Project Development Lifecycle</h4>
-                            <ul>
-                                <li>Prevents <span class="kw">unauthorized changes</span></li>
-                                <li>Ensures <span class="kw">traceability</span> — every change tracked</li>
-                                <li>Facilitates <span class="kw">parallel development</span> (branching/merging)</li>
-                                <li>Supports <span class="kw">disaster recovery</span> through version history</li>
-                                <li>Improves team collaboration and reduces conflicts</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
-                        <div class="trick-box">
-                            <p>SCM Activities = <span class="mnemonic">I V C A R</span></p>
-                            <p><b>I</b>dentification · <b>V</b>ersion Control · <b>C</b>hange Control · <b>A</b>udit ·
-                                <b>R</b>eporting
-                            </p>
-                            <p style="margin-top:8px"><em>"I Version Code And Report"</em></p>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
-                        <div class="insight-box"><strong>CSE306 Q6 (10 marks, 2025):</strong> "Discuss the role and
-                            importance of SCM in ensuring successful management of software projects. How does SCM
-                            support version control, change control, and reporting in a project development lifecycle?"
-                            — Write all 5 activities in detail + change management steps.</div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> Explain the five activities of Software
-                            Configuration Management with examples. How does Change Control Board (CCB) help in managing
-                            changes? [10 marks]</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== TOPIC 15 ===== -->
-            <div class="topic" id="t15">
-                <div class="topic-header" onclick="toggle(this)">
-                    <div class="topic-num">15</div>
-                    <div>
-                        <div class="topic-title">Software Quality Assurance (SQA)</div>
-                        <div class="topic-tags">
-                            <span class="tag def">DEFINITIONS</span>
-                            <span class="tag hot">HOT TOPIC</span>
-                        </div>
-                    </div>
-                    <div class="expand-icon">▼</div>
-                </div>
-                <div class="topic-body">
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
-                        <p><span class="kw">SQA (Software Quality Assurance)</span> is a planned and systematic set of
-                            activities to ensure that the software development process and products conform to standards
-                            and meet user requirements. It is <em>proactive</em> — preventing defects, not just finding
-                            them.</p>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
-                        <div class="exam-box">
-                            <h3>Software Quality Assurance (SQA)</h3>
-
-                            <h4>Definition</h4>
-                            <p>SQA is a set of activities that ensures the <span class="kw">processes and
-                                    products</span> used in software development consistently meet defined quality
-                                standards.</p>
-
-                            <h4>SQA vs Testing</h4>
-                            <table>
-                                <tr>
-                                    <th>SQA</th>
-                                    <th>Testing</th>
-                                </tr>
-                                <tr>
-                                    <td>Process-oriented</td>
-                                    <td>Product-oriented</td>
-                                </tr>
-                                <tr>
-                                    <td>Preventive (proactive)</td>
-                                    <td>Reactive (finds defects)</td>
-                                </tr>
-                                <tr>
-                                    <td>Throughout SDLC</td>
-                                    <td>Mainly after coding</td>
-                                </tr>
-                                <tr>
-                                    <td>Done by QA team</td>
-                                    <td>Done by test team</td>
-                                </tr>
-                            </table>
-
-                            <h4>SQA Activities</h4>
-                            <ul>
-                                <li><span class="kw">SQA Plan</span> — Define quality goals, standards, and activities
-                                </li>
-                                <li><span class="kw">Process Definition</span> — Define and enforce standard development
-                                    processes</li>
-                                <li><span class="kw">Formal Technical Reviews (FTR)</span> — Inspect code, design,
-                                    requirements for errors</li>
-                                <li><span class="kw">Software Testing</span> — Systematic testing of all levels</li>
-                                <li><span class="kw">Error Collection and Analysis</span> — Track, analyze, and prevent
-                                    recurrence of defects</li>
-                                <li><span class="kw">Software Metrics</span> — Measure quality quantitatively (defect
-                                    density, code coverage)</li>
-                                <li><span class="kw">Audits</span> — Verify compliance with processes and standards</li>
-                            </ul>
-
-                            <h4>Software Quality Attributes (ISO 25010)</h4>
-                            <ul>
-                                <li><span class="kw">Functionality</span> — Does it do what it should?</li>
-                                <li><span class="kw">Reliability</span> — Does it work consistently?</li>
-                                <li><span class="kw">Usability</span> — Is it easy to use?</li>
-                                <li><span class="kw">Efficiency</span> — Does it perform well?</li>
-                                <li><span class="kw">Maintainability</span> — Can it be easily changed?</li>
-                                <li><span class="kw">Portability</span> — Can it run on different platforms?</li>
-                            </ul>
-
-                            <h4>CMM Levels (Capability Maturity Model)</h4>
-                            <table>
-                                <tr>
-                                    <th>Level</th>
-                                    <th>Name</th>
-                                    <th>Description</th>
-                                </tr>
-                                <tr>
-                                    <td>1</td>
-                                    <td>Initial</td>
-                                    <td>Chaotic, ad-hoc processes</td>
-                                </tr>
-                                <tr>
-                                    <td>2</td>
-                                    <td>Managed</td>
-                                    <td>Basic project management</td>
-                                </tr>
-                                <tr>
-                                    <td>3</td>
-                                    <td>Defined</td>
-                                    <td>Documented and standardized</td>
-                                </tr>
-                                <tr>
-                                    <td>4</td>
-                                    <td>Quantitatively Managed</td>
-                                    <td>Measured and controlled</td>
-                                </tr>
-                                <tr>
-                                    <td>5</td>
-                                    <td>Optimizing</td>
-                                    <td>Continuous improvement</td>
-                                </tr>
-                            </table>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
-                        <div class="trick-box">
-                            <p>SQA is <b>PROCESS</b>-oriented; Testing is <b>PRODUCT</b>-oriented</p>
-                            <p>Quality Attributes = <span class="mnemonic">F R U E M P</span></p>
-                            <p><b>F</b>unctionality · <b>R</b>eliability · <b>U</b>sability · <b>E</b>fficiency ·
-                                <b>M</b>aintainability · <b>P</b>ortability
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> What is Software Quality Assurance? Explain the
-                            SQA activities and distinguish SQA from Software Testing. List the software quality
-                            attributes as per ISO 25010. [10 marks]</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ===== TOPIC 16 ===== -->
-            <div class="topic" id="t16">
-                <div class="topic-header" onclick="toggle(this)">
-                    <div class="topic-num">16</div>
-                    <div>
-                        <div class="topic-title">COCOMO Model (Basic, Intermediate, Detailed)</div>
-                        <div class="topic-tags">
-                            <span class="tag hot">🔥 EVERY PAPER — Numerical</span>
-                            <span class="tag num">NUMERICAL</span>
-                        </div>
-                    </div>
-                    <div class="expand-icon">▼</div>
-                </div>
-                <div class="topic-body">
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
-                        <p><span class="kw">COCOMO (Constructive Cost Model)</span> is a software cost estimation model
-                            proposed by Barry Boehm (1981). It estimates <span class="kw">effort (person-months)</span>
-                            and <span class="kw">development time</span> based on software size (KLOC).</p>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
-                        <div class="exam-box">
-                            <h3>COCOMO Model</h3>
-
-                            <h4>Project Type Categories</h4>
-                            <table>
-                                <tr>
-                                    <th>Type</th>
-                                    <th>Description</th>
-                                    <th>Example</th>
-                                </tr>
-                                <tr>
-                                    <td><span class="kw">Organic</span></td>
-                                    <td>Small, well-understood, familiar team</td>
-                                    <td>Payroll system</td>
-                                </tr>
-                                <tr>
-                                    <td><span class="kw">Semi-Detached</span></td>
-                                    <td>Medium, mixed experience team</td>
-                                    <td>Compiler, DB system</td>
-                                </tr>
-                                <tr>
-                                    <td><span class="kw">Embedded</span></td>
-                                    <td>Complex, tight constraints, new tech</td>
-                                    <td>Real-time OS, Flight control</td>
-                                </tr>
-                            </table>
-
-                            <h3>1. Basic COCOMO</h3>
-                            <p>Uses only size (KLOC) to estimate effort.</p>
-                            <h4>Formulas:</h4>
-                            <ul>
-                                <li><span class="kw">Effort (E) = a × (KLOC)^b &nbsp;person-months</span></li>
-                                <li><span class="kw">Development Time (D) = c × E^d &nbsp;months</span></li>
-                                <li><span class="kw">People Required = E / D</span></li>
-                                <li><span class="kw">Productivity = KLOC / E</span></li>
-                            </ul>
-                            <table>
-                                <tr>
-                                    <th>Project</th>
-                                    <th>a</th>
-                                    <th>b</th>
-                                    <th>c</th>
-                                    <th>d</th>
-                                </tr>
-                                <tr>
-                                    <td>Organic</td>
-                                    <td>2.4</td>
-                                    <td>1.05</td>
-                                    <td>2.5</td>
-                                    <td>0.38</td>
-                                </tr>
-                                <tr>
-                                    <td>Semi-Detached</td>
-                                    <td>3.0</td>
-                                    <td>1.12</td>
-                                    <td>2.5</td>
-                                    <td>0.35</td>
-                                </tr>
-                                <tr>
-                                    <td>Embedded</td>
-                                    <td>3.6</td>
-                                    <td>1.20</td>
-                                    <td>2.5</td>
-                                    <td>0.32</td>
-                                </tr>
-                            </table>
-
-                            <h3>2. Intermediate COCOMO</h3>
-                            <p>Adds <span class="kw">15 cost drivers (EAF)</span> to refine the estimate.</p>
-                            <ul>
-                                <li><span class="kw">E = a × (KLOC)^b × EAF</span></li>
-                                <li>EAF = Product of all 15 cost driver ratings</li>
-                            </ul>
-                            <p>Cost drivers cover: Product attributes (reliability, complexity), Computer attributes
-                                (execution time), Personnel attributes (analyst capability, experience), Project
-                                attributes (modern tools, schedule)</p>
-
-                            <h3>3. Detailed COCOMO</h3>
-                            <p>Applies Intermediate COCOMO separately to each <span class="kw">phase</span>
-                                (requirements, design, coding, testing).</p>
-                            <ul>
-                                <li>Most accurate but most complex</li>
-                                <li>Phase-specific effort multipliers used</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🔢</span> Numerical — Solved Example (from
-                            your CSE306 paper)</div>
-                        <div class="formula-box">
-                            <p><strong style="color: #fff;">PROBLEM:</strong> Embedded COCOMO project, size = <span class="kw2">500 KLOC</span><br>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🔢</span> Numerical — Solved Example (from
+                        your CSE306 paper)</div>
+                    <div class="formula-box">
+                        <p><strong style="color: #fff;">PROBLEM:</strong> Embedded COCOMO project, size = <span
+                                class="kw2">500 KLOC</span><br>
                             <strong>Developer 1:</strong> High experience in application AND programming<br>
-                            <strong>Developer 2:</strong> Low application experience, High programming experience</p>
-                            
-                            <p style="margin-top: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--accent3);">
-                            <strong>Embedded COCOMO constants:</strong> <span class="kw2">a = 2.8</span>, <span class="kw2">b = 1.20</span>, <span class="kw2">c = 2.5</span>, <span class="kw2">d = 0.32</span>
+                            <strong>Developer 2:</strong> Low application experience, High programming experience
+                        </p>
+
+                        <p style="margin-top: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--accent3);">
+                            <strong>Embedded COCOMO constants:</strong> <span class="kw2">a = 2.8</span>, <span
+                                class="kw2">b = 1.20</span>, <span class="kw2">c = 2.5</span>, <span class="kw2">d =
+                                0.32</span>
+                        </p>
+
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ BASIC COCOMO CALCULATION (Common for
+                            both):</h4>
+                        <div style="margin-left: 15px; margin-bottom: 15px;">
+                            <p><span class="f">E (Basic) = 2.8 × (500)^1.20</span></p>
+                            <p><strong>Step 1:</strong> 500^1.20 = 500^1 × 500^0.2 = 500 × 500^0.2<br>
+                                <span class="calc">500^0.2 = e^(0.2 × ln500) = e^(0.2 × 6.215) = e^1.243 ≈
+                                    3.465</span><br>
+                                <strong>Result:</strong> 500 × 3.465 = <span class="kw2">1732.5</span>
                             </p>
 
-                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ BASIC COCOMO CALCULATION (Common for both):</h4>
-                            <div style="margin-left: 15px; margin-bottom: 15px;">
-                                <p><span class="f">E (Basic) = 2.8 × (500)^1.20</span></p>
-                                <p><strong>Step 1:</strong> 500^1.20 = 500^1 × 500^0.2 = 500 × 500^0.2<br>
-                                <span class="calc">500^0.2 = e^(0.2 × ln500) = e^(0.2 × 6.215) = e^1.243 ≈ 3.465</span><br>
-                                <strong>Result:</strong> 500 × 3.465 = <span class="kw2">1732.5</span></p>
-                                
-                                <p><strong>Step 2:</strong> E = 2.8 × 1732.5 = <strong style="color: #fff; font-size: 1.1em;">4851 person-months</strong></p>
+                            <p><strong>Step 2:</strong> E = 2.8 × 1732.5 = <strong
+                                    style="color: #fff; font-size: 1.1em;">4851 person-months</strong></p>
 
-                                <p><strong>Step 3:</strong> <span class="f">D = 2.5 × (4851)^0.32</span><br>
-                                <span class="calc">4851^0.32 = e^(0.32 × ln4851) = e^(0.32 × 8.487) = e^2.716 ≈ 15.12</span><br>
-                                <strong>Result:</strong> D = 2.5 × 15.12 = <strong style="color: #fff; font-size: 1.1em;">37.8 months ≈ 38 months</strong></p>
-                            </div>
+                            <p><strong>Step 3:</strong> <span class="f">D = 2.5 × (4851)^0.32</span><br>
+                                <span class="calc">4851^0.32 = e^(0.32 × ln4851) = e^(0.32 × 8.487) = e^2.716 ≈
+                                    15.12</span><br>
+                                <strong>Result:</strong> D = 2.5 × 15.12 = <strong
+                                    style="color: #fff; font-size: 1.1em;">37.8 months ≈ 38 months</strong>
+                            </p>
+                        </div>
 
-                            <h4 style="color: var(--accent3); margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--accent3);">▶ INTERMEDIATE COCOMO — Cost Drivers:</h4>
-                            
-                            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px;">
-                                <strong style="color: #fff;">Developer 1 (High app + High prog experience):</strong>
-                                <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
-                                    <li>• Analysis Capability (High) → 0.86</li>
-                                    <li>• Application Experience (High) → 0.91</li>
-                                    <li>• S/W Engineer Capability (High) → 0.86</li>
-                                    <li>• Programming Experience (High) → 0.95</li>
-                                </ul>
-                                <p style="margin-top: 5px;">
-                                    <span class="f">EAF₁</span> = 0.86 × 0.91 × 0.86 × 0.95 ≈ <span class="kw2">0.638</span><br>
-                                    <span class="f">E₁</span> = 4851 × 0.638 ≈ <strong style="color: #fff; font-size: 1.1em;">3095 person-months</strong>
-                                </p>
-                            </div>
+                        <h4
+                            style="color: var(--accent3); margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--accent3);">
+                            ▶ INTERMEDIATE COCOMO — Cost Drivers:</h4>
 
-                            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 15px;">
-                                <strong style="color: #fff;">Developer 2 (Low app + High prog experience):</strong>
-                                <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
-                                    <li>• Analysis Capability (Nominal) → 1.00</li>
-                                    <li>• Application Experience (Low) → 1.13</li>
-                                    <li>• S/W Engineer Capability (Nominal) → 1.00</li>
-                                    <li>• Programming Experience (High) → 0.95</li>
-                                </ul>
-                                <p style="margin-top: 5px;">
-                                    <span class="f">EAF₂</span> = 1.00 × 1.13 × 1.00 × 0.95 ≈ <span class="kw2">1.0735</span><br>
-                                    <span class="f">E₂</span> = 4851 × 1.0735 ≈ <strong style="color: #fff; font-size: 1.1em;">5207 person-months</strong>
-                                </p>
-                            </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px;">
+                            <strong style="color: #fff;">Developer 1 (High app + High prog experience):</strong>
+                            <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
+                                <li>• Analysis Capability (High) → 0.86</li>
+                                <li>• Application Experience (High) → 0.91</li>
+                                <li>• S/W Engineer Capability (High) → 0.86</li>
+                                <li>• Programming Experience (High) → 0.95</li>
+                            </ul>
+                            <p style="margin-top: 5px;">
+                                <span class="f">EAF₁</span> = 0.86 × 0.91 × 0.86 × 0.95 ≈ <span
+                                    class="kw2">0.638</span><br>
+                                <span class="f">E₁</span> = 4851 × 0.638 ≈ <strong
+                                    style="color: #fff; font-size: 1.1em;">3095 person-months</strong>
+                            </p>
+                        </div>
 
-                            <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
-                                <strong style="color: #fff;">CONCLUSION:</strong><br>
-                                Developer 1 (experienced) needs less effort (<span class="kw2">3095 PM</span>)<br>
-                                Developer 2 (less experienced) needs more (<span class="kw2">5207 PM</span>)
-                            </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                            <strong style="color: #fff;">Developer 2 (Low app + High prog experience):</strong>
+                            <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
+                                <li>• Analysis Capability (Nominal) → 1.00</li>
+                                <li>• Application Experience (Low) → 1.13</li>
+                                <li>• S/W Engineer Capability (Nominal) → 1.00</li>
+                                <li>• Programming Experience (High) → 0.95</li>
+                            </ul>
+                            <p style="margin-top: 5px;">
+                                <span class="f">EAF₂</span> = 1.00 × 1.13 × 1.00 × 0.95 ≈ <span
+                                    class="kw2">1.0735</span><br>
+                                <span class="f">E₂</span> = 4851 × 1.0735 ≈ <strong
+                                    style="color: #fff; font-size: 1.1em;">5207 person-months</strong>
+                            </p>
+                        </div>
+
+                        <div
+                            style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
+                            <strong style="color: #fff;">CONCLUSION:</strong><br>
+                            Developer 1 (experienced) needs less effort (<span class="kw2">3095 PM</span>)<br>
+                            Developer 2 (less experienced) needs more (<span class="kw2">5207 PM</span>)
                         </div>
                     </div>
+                </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🔢</span> Function Point Calculation
-                            (AFPs) — From your papers</div>
-                        <div class="formula-box">
-                            <p><strong style="color: #fff;">EXAMPLE from Set 1 Paper Q6:</strong><br>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🔢</span> Function Point Calculation
+                        (AFPs) — From your papers</div>
+                    <div class="formula-box">
+                        <p><strong style="color: #fff;">EXAMPLE from Set 1 Paper Q6:</strong><br>
                             EIs = 20, EOs = 30, EQs = 23, ILFs = 6, EIFs = 3<br>
                             Weights: EI=3, EO=5, EQ=3, ILF=10, EIF=7</p>
 
-                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 1: Unadjusted Function Points (UFP)</h4>
-                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
-                                <p><span class="f">UFP = (EI×3) + (EO×5) + (EQ×3) + (ILF×10) + (EIF×7)</span><br>
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 1: Unadjusted Function Points (UFP)
+                        </h4>
+                        <div
+                            style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                            <p><span class="f">UFP = (EI×3) + (EO×5) + (EQ×3) + (ILF×10) + (EIF×7)</span><br>
                                 <span class="calc">= (20×3) + (30×5) + (23×3) + (6×10) + (3×7)</span><br>
-                                <span class="calc">= 60 + 150 + 69 + 60 + 21</span></p>
-                                <strong style="color: #fff; font-size: 1.1em;">UFP = 360</strong>
-                            </div>
+                                <span class="calc">= 60 + 150 + 69 + 60 + 21</span>
+                            </p>
+                            <strong style="color: #fff; font-size: 1.1em;">UFP = 360</strong>
+                        </div>
 
-                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 2: General System Characteristics (GSC)</h4>
-                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
-                                <p><strong>VAF Responses (14 factors):</strong><br>
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 2: General System Characteristics
+                            (GSC)</h4>
+                        <div
+                            style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                            <p><strong>VAF Responses (14 factors):</strong><br>
                                 4 factors = "Not Influential" → score = 0 → <span class="calc">4×0 = 0</span><br>
                                 4 factors = "Significant" → score = 4 → <span class="calc">4×4 = 16</span><br>
                                 6 factors = "Average" → score = 3 → <span class="calc">6×3 = 18</span></p>
-                                <strong style="color: #fff; font-size: 1.1em;">Total GSC = 0 + 16 + 18 = 34</strong>
-                            </div>
-
-                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 3: Complexity Adjustment Factor (CAF)</h4>
-                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
-                                <p><span class="f">CAF = 0.65 + (0.01 × GSC)</span><br>
-                                <span class="calc">= 0.65 + (0.01 × 34) = 0.65 + 0.34</span></p>
-                                <strong style="color: #fff; font-size: 1.1em;">CAF = 0.99</strong>
-                            </div>
-
-                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 4: Adjusted Function Points (AFP)</h4>
-                            <div style="margin-left: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); padding: 10px 15px; border-radius: 4px;">
-                                <p><span class="f">AFP = UFP × CAF</span><br>
-                                <span class="calc">= 360 × 0.99 = 356.4</span></p>
-                                <strong style="color: #fff; font-size: 1.2em;">AFP ≈ 356 Function Points</strong>
-                            </div>
-
-                            <div style="margin-top: 20px; padding: 15px; border: 1px dashed var(--accent3); border-radius: 8px;">
-                                <strong style="color: #fff;">📌 VAF SCALE (memorize!):</strong>
-                                <table style="width: 100%; margin-top: 10px; text-align: center;">
-                                    <tr>
-                                        <td>0 = No influence</td>
-                                        <td>1 = Incidental</td>
-                                        <td>2 = Moderate</td>
-                                    </tr>
-                                    <tr>
-                                        <td>3 = Average</td>
-                                        <td>4 = Significant</td>
-                                        <td>5 = Essential/Strong</td>
-                                    </tr>
-                                </table>
-                            </div>
+                            <strong style="color: #fff; font-size: 1.1em;">Total GSC = 0 + 16 + 18 = 34</strong>
                         </div>
-                    </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
-                        <div class="trick-box">
-                            <p>COCOMO Formulas: <span class="mnemonic">E = a·K^b &nbsp;&nbsp; D = c·E^d</span></p>
-                            <p><b>Organic</b> = <b>2.4</b>, 1.05 · <b>2.5</b>, 0.38 → <em>"24 is organic market"</em>
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 3: Complexity Adjustment Factor
+                            (CAF)</h4>
+                        <div
+                            style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                            <p><span class="f">CAF = 0.65 + (0.01 × GSC)</span><br>
+                                <span class="calc">= 0.65 + (0.01 × 34) = 0.65 + 0.34</span>
                             </p>
-                            <p><b>Semi</b> = <b>3.0</b>, 1.12 · <b>2.5</b>, 0.35</p>
-                            <p><b>Embedded</b> = <b>2.8</b>, 1.20 · <b>2.5</b>, 0.32 → <em>NOTE: Embedded has a=2.8 (not
-                                    3.6 in some books — use your paper's table!)</em></p>
-                            <p style="margin-top:8px">FP: <b>UFP → CAF = 0.65 + 0.01×GSC → AFP = UFP × CAF</b></p>
+                            <strong style="color: #fff; font-size: 1.1em;">CAF = 0.99</strong>
                         </div>
-                    </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
-                        <div class="insight-box"><strong>From EVERY paper:</strong> Set 1 Q6, Set 2 Q6, Arrear Q2,
-                            CSE306 Q5 all have FP/COCOMO numericals. The pattern is always: (1) UFP calculation, (2)
-                            CAF/GSC calculation, (3) AFP = UFP × CAF. For COCOMO: (1) Basic effort + time, (2)
-                            Intermediate with cost drivers. PRACTICE BOTH together — they're often combined in 1
-                            question!</div>
-                    </div>
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 4: Adjusted Function Points (AFP)
+                        </h4>
+                        <div
+                            style="margin-left: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); padding: 10px 15px; border-radius: 4px;">
+                            <p><span class="f">AFP = UFP × CAF</span><br>
+                                <span class="calc">= 360 × 0.99 = 356.4</span>
+                            </p>
+                            <strong style="color: #fff; font-size: 1.2em;">AFP ≈ 356 Function Points</strong>
+                        </div>
 
-                    <div class="section">
-                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
-                        <div class="practice-box"><strong>Q:</strong> A software project has EI=25, EO=31, EQ=20, ILF=7,
-                            EIF=5 with weights 3,5,6,10,5. 14 VAFs: 4=Not influential(0), 4=Essential(5), 6=Moderate(2).
-                            Calculate UFP, CAF, and AFP. Also for an Embedded COCOMO project of 500 KLOC, compute Effort
-                            and Schedule. [10 marks]</div>
+                        <div
+                            style="margin-top: 20px; padding: 15px; border: 1px dashed var(--accent3); border-radius: 8px;">
+                            <strong style="color: #fff;">📌 VAF SCALE (memorize!):</strong>
+                            <table style="width: 100%; margin-top: 10px; text-align: center;">
+                                <tr>
+                                    <td>0 = No influence</td>
+                                    <td>1 = Incidental</td>
+                                    <td>2 = Moderate</td>
+                                </tr>
+                                <tr>
+                                    <td>3 = Average</td>
+                                    <td>4 = Significant</td>
+                                    <td>5 = Essential/Strong</td>
+                                </tr>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- FOOTER -->
-            <div
-                style="text-align:center; padding: 40px 0; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 20px;">
-                <p>⚡ SE Exam Prep Guide · SRM University AP · CSE305/CSE306</p>
-                <p style="margin-top:6px">Based on End Term May 2024 (Set 1 & 2), Arrear May 2024, End Term May 2025</p>
-                <p style="margin-top:6px; color: var(--accent)">All the best for your exams! 🎓</p>
-            </div>
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>COCOMO Formulas: <span class="mnemonic">E = a·K^b &nbsp;&nbsp; D = c·E^d</span></p>
+                        <p><b>Organic</b> = <b>2.4</b>, 1.05 · <b>2.5</b>, 0.38 → <em>"24 is organic market"</em>
+                        </p>
+                        <p><b>Semi</b> = <b>3.0</b>, 1.12 · <b>2.5</b>, 0.35</p>
+                        <p><b>Embedded</b> = <b>2.8</b>, 1.20 · <b>2.5</b>, 0.32 → <em>NOTE: Embedded has a=2.8 (not
+                                3.6 in some books — use your paper's table!)</em></p>
+                        <p style="margin-top:8px">FP: <b>UFP → CAF = 0.65 + 0.01×GSC → AFP = UFP × CAF</b></p>
+                    </div>
+                </div>
 
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>From EVERY paper:</strong> Set 1 Q6, Set 2 Q6, Arrear Q2,
+                        CSE306 Q5 all have FP/COCOMO numericals. The pattern is always: (1) UFP calculation, (2)
+                        CAF/GSC calculation, (3) AFP = UFP × CAF. For COCOMO: (1) Basic effort + time, (2)
+                        Intermediate with cost drivers. PRACTICE BOTH together — they're often combined in 1
+                        question!</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> A software project has EI=25, EO=31, EQ=20, ILF=7,
+                        EIF=5 with weights 3,5,6,10,5. 14 VAFs: 4=Not influential(0), 4=Essential(5), 6=Moderate(2).
+                        Calculate UFP, CAF, and AFP. Also for an Embedded COCOMO project of 500 KLOC, compute Effort
+                        and Schedule. [10 marks]</div>
+                </div>
+            </div>
         </div>
 
-        <script>
-            function toggle(header) {
-                const topic = header.parentElement;
-                topic.classList.toggle('open');
-            }
+        <!-- FOOTER -->
+        <div
+            style="text-align:center; padding: 40px 0; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 20px;">
+            <p>⚡ SE Exam Prep Guide · SRM University AP · CSE305/CSE306</p>
+            <p style="margin-top:6px">Based on End Term May 2024 (Set 1 & 2), Arrear May 2024, End Term May 2025</p>
+            <p style="margin-top:6px; color: var(--accent)">All the best for your exams! 🎓</p>
+        </div>
 
-            // Open all topics by default
-            document.querySelectorAll('.topic').forEach(t => t.classList.add('open'));
-        </script>
+    </div>
+
+    <script>
+        function toggleNav() {
+            document.getElementById('toc').classList.toggle('show');
+        }
+
+        function closeNav() {
+            if(window.innerWidth <= 768) {
+                document.getElementById('toc').classList.remove('show');
+            }
+        }
+
+        function toggle(header) {
+            const topic = header.parentElement;
+            topic.classList.toggle('open');
+        }
+
+        // Open all topics by default
+        document.querySelectorAll('.topic').forEach(t => t.classList.add('open'));
+    </script>
 </body>
 
 </html>
