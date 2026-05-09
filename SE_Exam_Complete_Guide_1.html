@@ -528,6 +528,8 @@
             }
         }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <script>mermaid.initialize({startOnLoad:true, theme: "dark"});</script>
 </head>
 
 <body>
@@ -695,28 +697,82 @@
                 </div>
 
                 <div class="section">
-                    <div class="section-title"><span class="section-icon">📐</span> Waterfall Model Diagram</div>
-                    <div class="diagram-box">
-                        ┌─────────────────────────┐
-                        │ Requirements Phase │
-                        └────────────┬────────────┘
-                        ↓
-                        ┌─────────────────────────┐
-                        │ System Design │
-                        └────────────┬────────────┘
-                        ↓
-                        ┌─────────────────────────┐
-                        │ Implementation/Coding │
-                        └────────────┬────────────┘
-                        ↓
-                        ┌─────────────────────────┐
-                        │ Testing & Integration │
-                        └────────────┬────────────┘
-                        ↓
-                        ┌─────────────────────────┐
-                        │ Deployment/Maintenance │
-                        └─────────────────────────┘
-                        ← Each phase must complete before next begins →</div>
+                    <div class="section-title"><span class="section-icon">📐</span> 1. Waterfall Model Diagram</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            A[Requirements Phase] --> B[System Design]
+                            B --> C[Implementation/Coding]
+                            C --> D[Testing & Integration]
+                            D --> E[Deployment/Maintenance]
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> 2. Iterative & Incremental Model</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph LR
+                            A((Start)) --> B[Iteration 1]
+                            B --> C[Iteration 2]
+                            C --> D[...]
+                            D --> E[Iteration N]
+                            subgraph "Iteration Cycle"
+                                Req[Req] --> Des[Design] --> Code[Code] --> Test[Test]
+                            end
+                            B -.-> Req
+                            E --> F(((Final Product)))
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> 3. Spiral Model</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            A((Start)) --> B[1. Planning & Objectives]
+                            B --> C[2. Risk Analysis]
+                            C --> D[3. Engineering/Development]
+                            D --> E[4. Customer Evaluation]
+                            E -->|Next Loop/Spiral| B
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> 4. Prototype Model</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            A[Requirements] --> B[Quick Design]
+                            B --> C[Build Prototype]
+                            C --> D[Customer Evaluation]
+                            D -->|Feedback / Refine| B
+                            D -->|Approved| E[Develop Final Product]
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> 5. Agile Model (Scrum)</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph LR
+                            A[Product Backlog] -->|Planning| B(Sprint Backlog)
+                            B --> C{1-4 Week Sprint}
+                            C -->|Daily Standup| C
+                            C --> D[Working Increment]
+                            D -->|Review/Retrospective| A
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> 6. RAD (Rapid Application Development)</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            A[Business Modeling] --> B[Data Modeling]
+                            B --> C[Process Modeling]
+                            C --> D[Application Generation]
+                            D --> E[Testing & Turnover]
+                            style A fill:#0f172a,stroke:#3b82f6
+                            style B fill:#0f172a,stroke:#3b82f6
+                            style C fill:#0f172a,stroke:#3b82f6
+                            style D fill:#0f172a,stroke:#3b82f6
+                            style E fill:#0f172a,stroke:#3b82f6
+                    </div>
                 </div>
 
                 <div class="section">
@@ -906,25 +962,19 @@
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> Cost of Change Graph</div>
-                    <div class="diagram-box">
-                        COST OF CHANGE vs. TIME
-
-                        Cost
-                        ^
-                        | Traditional (Exponential)
-                        | ╱╲
-                        | ╱ ╲
-                        | ╱ ↑ Very High
-                        | ╱ |
-                        | ╱ |
-                        | Agile (Flat) ________________________
-                        | ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
-                        +------------------------------------------→ Time
-                        Req Design Code Test Deploy Maint
-
-                        KEY INSIGHT:
-                        • Traditional: Cost ∝ e^(phase) [Exponential growth]
-                        • Agile: Cost ≈ constant [Flat curve due to continuous iteration]</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+xychart-beta
+    title "Cost of Change vs. Time"
+    x-axis "Time (Phases)" ["Req", "Design", "Code", "Test", "Deploy", "Maint"]
+    y-axis "Cost" 0 --> 100
+    line "Traditional (Exponential)" [2, 5, 12, 30, 60, 100]
+    line "Agile (Flat)" [5, 6, 8, 10, 11, 12]
+</div>
+<div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1);">
+<strong>KEY INSIGHT:</strong><br>
+• Traditional: Cost ∝ e^(phase) [Exponential growth]<br>
+• Agile: Cost ≈ constant [Flat curve due to continuous iteration]
+</div>
                 </div>
 
                 <div class="section">
@@ -1302,24 +1352,18 @@
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> Petri Net Diagram</div>
-                    <div class="diagram-box">
-                        PETRI NET EXAMPLE: Simple Process
-
-                        Token(s)
-                        ●
-                        |
-                        ┌──────▼──────┐ ┌─────────────────┐ ┌─────────────┐
-                        │ Place P1 │─────▶│ Transition T1 │─────▶│ Place P2 │
-                        │ (Request │ │ (Process Req) │ │ (Complete) │
-                        │ Received) │ └─────────────────┘ └─────────────┘
-                        └─────────────┘
-
-                        NOTATION:
-                        ○ = Place (circle) ■ = Transition (bar/rectangle)
-                        ● = Token in place → = Arc (directed edge)
-
-                        FIRING: T1 fires because P1 has a token (●)
-                        → Token moves from P1 to P2</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph LR
+                            P1(("Place P1<br>(Request Received)<br>● Token")) -->|Process Req| T1["Transition T1"]
+                            T1 -->|Complete| P2(("Place P2"))
+                    </div>
+                    <div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
+                        <strong>NOTATION:</strong><br>
+                        ○ = Place (circle) | ■ = Transition (bar/rectangle)<br>
+                        ● = Token in place | → = Arc (directed edge)<br><br>
+                        <strong>FIRING:</strong> T1 fires because P1 has a token (●)<br>
+                        → Token moves from P1 to P2
+                    </div>
                 </div>
 
                 <div class="section">
@@ -1416,18 +1460,15 @@
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> Layered Architecture Diagram</div>
-                    <div class="diagram-box">
-                        ┌──────────────────────────────────────┐
-                        │ PRESENTATION LAYER (UI) │ ← User interacts here
-                        ├──────────────────────────────────────┤
-                        │ BUSINESS LOGIC LAYER │ ← Rules and processing
-                        ├──────────────────────────────────────┤
-                        │ DATA ACCESS LAYER (DAO) │ ← DB queries
-                        ├──────────────────────────────────────┤
-                        │ DATABASE LAYER │ ← Actual data storage
-                        └──────────────────────────────────────┘
-
-                        Each layer only communicates with the layer directly below it.</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            A["PRESENTATION LAYER (UI)"] -->|User interacts here| B["BUSINESS LOGIC LAYER"]
+                            B -->|Rules and processing| C["DATA ACCESS LAYER (DAO)"]
+                            C -->|DB queries| D[("DATABASE LAYER")]
+                    </div>
+                    <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                        <em>Note: Each layer only communicates with the layer directly below it.</em>
+                    </p>
                 </div>
 
                 <div class="section">
@@ -1525,92 +1566,71 @@
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> DFD Level 0 — SFC System (from your
                         exam)</div>
-                    <div class="diagram-box">
-                        DFD LEVEL 0 (CONTEXT DIAGRAM) — SRM Fee Calculator (SFC)
-
-                        Rank, Branch, Age,
-                        Accommodation,
-                        Meal, Gender
-                        ┌────────┐ ──────────────────────► ┌──────────────────────┐
-                        │ │ │ │
-                        │STUDENT │ │ SFC SYSTEM (0) │
-                        │ (EE) │ ◄────────────────────── │ │
-                        └────────┘ Annual Fee └──────────────────────┘
-
-                        EE = External Entity
-                        (0) = Process 0 (entire system)</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph LR
+                            STUDENT["STUDENT (EE)"] -- "Rank, Branch, Age,<br>Accommodation,<br>Meal, Gender" --> SFC(("SFC SYSTEM (0)"))
+                            SFC -- "Annual Fee" --> STUDENT
+                    </div>
+                    <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                        <em>EE = External Entity | (0) = Process 0 (entire system)</em>
+                    </p>
                 </div>
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> DFD Level 1 — SFC System</div>
-                    <div class="diagram-box">
-                        DFD LEVEL 1 — SRM Fee Calculator (SFC)
-
-                        STUDENT ──[Rank, Branch, Age, Accommodation, Meal, Gender]──►
-                        │
-                        ▼
-                        ┌───────────────────┐
-                        │ 1.0 Input Data │
-                        │ Validation │
-                        └────────┬──────────┘
-                        │ Valid Inputs
-                        ▼
-                        ┌───────────────────┐
-                        │ 2.0 Tuition Fee │◄── Branch Info ──[D1 Fee Table]
-                        │ Calculation │
-                        └────────┬──────────┘
-                        │ Base Fee
-                        ▼
-                        ┌───────────────────┐
-                        │ 3.0 Discount │◄── Rank, Gender
-                        │ Calculation │
-                        └────────┬──────────┘
-                        │ Discounted Fee
-                        ▼
-                        ┌───────────────────┐
-                        │ 4.0 Hostel & │
-                        │ Meal Addition │◄── Accommodation, Meal
-                        └────────┬──────────┘
-                        │
-                        ▼
-                        ┌───────────────────┐
-                        │ 5.0 Display │──► Annual Fee ──► STUDENT
-                        │ Annual Fee │
-                        └───────────────────┘
-
-                        D1 = Data Store (Fee Table)</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        graph TD
+                            STUDENT["STUDENT"] -->|"Rank, Branch, Age,<br>Accommodation, Meal, Gender"| P1(("1.0 Input Data<br>Validation"))
+                            P1 -->|"Valid Inputs"| P2(("2.0 Tuition Fee<br>Calculation"))
+                            D1[/"D1 Fee Table"/] -.->|"Branch Info"| P2
+                            P2 -->|"Base Fee"| P3(("3.0 Discount<br>Calculation"))
+                            STUDENT -.->|"Rank, Gender"| P3
+                            P3 -->|"Discounted Fee"| P4(("4.0 Hostel &<br>Meal Addition"))
+                            STUDENT -.->|"Accommodation, Meal"| P4
+                            P4 --> P5(("5.0 Display<br>Annual Fee"))
+                            P5 -->|"Annual Fee"| STUDENT
+                    </div>
+                    <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                        <em>D1 = Data Store (Fee Table)</em>
+                    </p>
                 </div>
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> UML Class Diagram — Author & Book
                         (from your exam)</div>
-                    <div class="diagram-box">
-                        UML CLASS DIAGRAM — Author and Book System
-
-                        ┌─────────────────────┐ ┌─────────────────────┐
-                        │ Author │ │ Book │
-                        ├─────────────────────┤ ├─────────────────────┤
-                        │ - authorId: int │ │ - bookId: int │
-                        │ - name: String │ writes │ - title: String │
-                        │ - email: String │0..*───1..*│ - ISBN: String │
-                        │ - nationality: String│ │ - price: float │
-                        ├─────────────────────┤ │ - genre: String │
-                        │ + getAuthorInfo() │ ├─────────────────────┤
-                        │ + getBooksWritten() │ │ + getBookInfo() │
-                        │ + addBook() │ │ + getAuthors() │
-                        └─────────────────────┘ └─────────────────────┘
-
-                        Multiplicity: One author may write 0..* books
-                        One book may have 1..* authors
-
-                        ┌──────────────────────────────────────────────────┐
-                        │ Association Class: BookAuthor │
-                        ├──────────────────────────────────────────────────┤
-                        │ - royaltyPercentage: float │
-                        │ - contributionType: String (lead/co-author) │
-                        ├──────────────────────────────────────────────────┤
-                        │ + getRoyalty() │
-                        └──────────────────────────────────────────────────┘</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        classDiagram
+                            class Author {
+                                -int authorId
+                                -String name
+                                -String email
+                                -String nationality
+                                +getAuthorInfo()
+                                +getBooksWritten()
+                                +addBook()
+                            }
+                            class Book {
+                                -int bookId
+                                -String title
+                                -String ISBN
+                                -float price
+                                -String genre
+                                +getBookInfo()
+                                +getAuthors()
+                            }
+                            class BookAuthor {
+                                &lt;&lt;AssociationClass&gt;&gt;
+                                -float royaltyPercentage
+                                -String contributionType
+                                +getRoyalty()
+                            }
+                            Author "1..*" -- "0..*" Book : writes
+                            Author ..> BookAuthor : association
+                            Book ..> BookAuthor : association
+                    </div>
+                    <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                        <em>Multiplicity: One author may write 0..* books | One book may have 1..* authors</em>
+                    </p>
                 </div>
 
                 <div class="section">
@@ -1723,24 +1743,19 @@
 
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> UML Relationship Diagram</div>
-                    <div class="diagram-box">
-                        ASSOCIATION:
-                        [Student] ─────────────────── [Course]
-                        "attends" (0..*)
-
-                        AGGREGATION (weak "has-a"):
-                        [Department] ◇─────────────── [Employee]
-                        "has" (1..*)
-                        (◇ = hollow diamond on "whole" side)
-
-                        COMPOSITION (strong "has-a"):
-                        [House] ◆─────────────────── [Room]
-                        "contains" (1..*)
-                        (◆ = filled diamond on "whole" side)
-
-                        INHERITANCE ("is-a"):
-                        [Animal] ◁─────────────────── [Dog]
-                        (◁ = hollow triangle/arrow pointing to parent)</div>
+                    <div class="mermaid" style="text-align: center; padding: 20px;">
+                        classDiagram
+                            Student --> Course : Association (attends 0..*)
+                            Department o-- Employee : Aggregation (has 1..*)
+                            House *-- Room : Composition (contains 1..*)
+                            Dog --|> Animal : Inheritance (is-a)
+                    </div>
+                    <div style="padding: 15px; margin-top: 10px; border-left: 4px solid var(--accent); background: rgba(249,115,22,0.1); font-size: 0.9em;">
+                        <strong>NOTATION:</strong><br>
+                        ◇ = hollow diamond on "whole" side (Aggregation - weak)<br>
+                        ◆ = filled diamond on "whole" side (Composition - strong)<br>
+                        ◁ = hollow triangle pointing to parent (Inheritance)
+                    </div>
                 </div>
 
                 <div class="section">
@@ -1879,24 +1894,41 @@
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📐</span> BVA Example — AP Electricity Bill
                     </div>
-                    <div class="diagram-box">
-                        BVA for Electricity Bill (from your exam paper):
-
-                        Ranges: 1–50, 50–100, 100–150, 150+
-
-                        Boundary Test Cases:
-                        ┌──────────┬────────────┬─────────────────────────────┐
-                        │ Units │ Rate │ BVA Test Values │
-                        ├──────────┼────────────┼─────────────────────────────┤
-                        │ 1–50 │ 3.00 │ Test: 0, 1, 2, 49, 50, 51 │
-                        │ 51–100 │ 3.50 │ Test: 50, 51, 99, 100, 101 │
-                        │ 101–150 │ 4.75 │ Test: 100, 101, 149, 150, 151│
-                        │ 151+ │ 6.50 │ Test: 150, 151, max │
-                        └──────────┴────────────┴─────────────────────────────┘
-
-                        EP (Equivalence Partitioning):
-                        Valid Classes: EC1={1..50}, EC2={51..100}, EC3={101..150}, EC4={151+}
-                        Invalid Classes: EC5={0 or negative}, EC6={non-numeric}</div>
+                    <div style="padding: 15px; background: rgba(16, 185, 129, 0.1); border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em;">
+                        <p><strong style="color: var(--accent3);">BVA for Electricity Bill:</strong> Ranges: 1–50, 50–100, 100–150, 150+</p>
+                        
+                        <table style="width: 100%; margin-top: 10px; text-align: left; border-collapse: collapse;">
+                            <tr style="background: rgba(0,0,0,0.3); border-bottom: 2px solid var(--accent3);">
+                                <th style="padding: 8px;">Units</th>
+                                <th style="padding: 8px;">Rate</th>
+                                <th style="padding: 8px;">BVA Test Values</th>
+                            </tr>
+                            <tr style="border-bottom: 1px dashed var(--border);">
+                                <td style="padding: 8px;">1–50</td>
+                                <td style="padding: 8px;">3.00</td>
+                                <td style="padding: 8px;">0, 1, 2, 49, 50, 51</td>
+                            </tr>
+                            <tr style="border-bottom: 1px dashed var(--border);">
+                                <td style="padding: 8px;">51–100</td>
+                                <td style="padding: 8px;">3.50</td>
+                                <td style="padding: 8px;">50, 51, 99, 100, 101</td>
+                            </tr>
+                            <tr style="border-bottom: 1px dashed var(--border);">
+                                <td style="padding: 8px;">101–150</td>
+                                <td style="padding: 8px;">4.75</td>
+                                <td style="padding: 8px;">100, 101, 149, 150, 151</td>
+                            </tr>
+                            <tr>
+                                <td style="padding: 8px;">151+</td>
+                                <td style="padding: 8px;">6.50</td>
+                                <td style="padding: 8px;">150, 151, max</td>
+                            </tr>
+                        </table>
+                        
+                        <p style="margin-top: 15px;"><strong style="color: var(--accent3);">EP (Equivalence Partitioning):</strong></p>
+                        <p style="margin-top: 5px;"><strong>Valid Classes:</strong> EC1={1..50}, EC2={51..100}, EC3={101..150}, EC4={151+}</p>
+                        <p style="margin-top: 5px;"><strong>Invalid Classes:</strong> EC5={0 or negative}, EC6={non-numeric}</p>
+                    </div>
                 </div>
 
                 <div class="section">
@@ -1998,63 +2030,68 @@
                     <div class="section-title"><span class="section-icon">🔢</span> Numerical — Electricity Bill (from
                         your exam)</div>
                     <div class="formula-box">
-                        PSEUDOCODE:
-                        1. READ units
-                        2. IF units &lt;= 50 THEN bill = units * 3.00
-                        3. ELSE IF units &lt;= 100 THEN bill = 50*3 + (units-50)*3.50
-                        4. ELSE IF units &lt;= 150 THEN bill = 50*3 + 50*3.5 + (units-100)*4.75
-                        5. ELSE bill = 50*3 + 50*3.5 + 50*4.75 + (units-150)*6.50
-                        6. PRINT bill
+                        <p><strong style="color: #fff;">PSEUDOCODE:</strong></p>
+                        <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; line-height: 1.6;">
+                            <span class="kw2">1.</span> READ units<br>
+                            <span class="kw2">2.</span> IF units &lt;= 50 THEN bill = units * 3.00<br>
+                            <span class="kw2">3.</span> ELSE IF units &lt;= 100 THEN bill = 50*3 + (units-50)*3.50<br>
+                            <span class="kw2">4.</span> ELSE IF units &lt;= 150 THEN bill = 50*3 + 50*3.5 + (units-100)*4.75<br>
+                            <span class="kw2">5.</span> ELSE bill = 50*3 + 50*3.5 + 50*4.75 + (units-150)*6.50<br>
+                            <span class="kw2">6.</span> PRINT bill
+                        </div>
 
-                        CFG NODES: N1=Read, N2=if≤50, N3=bill1, N4=if≤100, N5=bill2,
-                        N6=if≤150, N7=bill3, N8=bill4, N9=Print
+                        <p style="margin-top: 15px; padding-bottom: 10px; border-bottom: 1px dashed var(--accent3);">
+                            <strong style="color: #fff;">CFG NODES:</strong><br>
+                            <span class="kw2">N1</span>=Read, <span class="kw2">N2</span>=if≤50, <span class="kw2">N3</span>=bill1, <span class="kw2">N4</span>=if≤100, <span class="kw2">N5</span>=bill2, <span class="kw2">N6</span>=if≤150, <span class="kw2">N7</span>=bill3, <span class="kw2">N8</span>=bill4, <span class="kw2">N9</span>=Print
+                        </p>
 
-                        COUNTING:
-                        Nodes (N) = 9
-                        Edges (E) = 12 (draw arrows for each flow)
-                        Predicate Nodes (P) = 3 (three if/else-if conditions)
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ COUNTING:</h4>
+                        <div style="margin-left: 15px; margin-bottom: 15px;">
+                            <p><strong>Nodes (N)</strong> = 9</p>
+                            <p><strong>Edges (E)</strong> = 12 <em>(draw arrows for each flow)</em></p>
+                            <p><strong>Predicate Nodes (P)</strong> = 3 <em>(three if/else-if conditions)</em></p>
+                        </div>
 
-                        FORMULA 1: V(G) = E - N + 2 = 12 - 9 + 2 = 5
-                        FORMULA 2: V(G) = P + 1 = 3 + 1 = 4 [some may count as 4]
-                        FORMULA 3: Count regions in graph = 4 or 5
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ CYCLOMATIC COMPLEXITY FORMULAS:</h4>
+                        <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                            <p><strong style="color: #fff;">FORMULA 1:</strong> <span class="f">V(G) = E - N + 2</span> = 12 - 9 + 2 = <strong style="color: #fff; font-size: 1.1em;">5</strong></p>
+                            <p><strong style="color: #fff;">FORMULA 2:</strong> <span class="f">V(G) = P + 1</span> = 3 + 1 = <strong style="color: #fff; font-size: 1.1em;">4</strong> <em style="color: var(--muted);">(some may count as 4)</em></p>
+                            <p><strong style="color: #fff;">FORMULA 3:</strong> Count regions in graph = <strong style="color: #fff; font-size: 1.1em;">4 or 5</strong></p>
+                        </div>
 
-                        ✅ ANSWER: V(G) = 4 (or 5 depending on CFG construction)
+                        <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
+                            <strong style="color: #fff;">✅ ANSWER:</strong> <span class="kw2">V(G) = 4</span> (or 5 depending on CFG construction)
+                        </div>
 
-                        INDEPENDENT PATHS (list them):
-                        Path 1: N1 → N2(T) → N3 → N9 [units ≤ 50]
-                        Path 2: N1 → N2(F) → N4(T) → N5 → N9 [50 < units ≤ 100] Path 3: N1 → N2(F) → N4(F) → N6(T) → N7
-                            → N9 Path 4: N1 → N2(F) → N4(F) → N6(F) → N8 → N9</div>
+                        <h4 style="color: var(--accent3); margin-top: 15px;">▶ INDEPENDENT PATHS:</h4>
+                        <ul style="list-style-type: none; padding-left: 0; margin-left: 15px;">
+                            <li><strong style="color: #fff;">Path 1:</strong> N1 → N2(T) → N3 → N9 &nbsp;<em style="color: var(--muted);">[units ≤ 50]</em></li>
+                            <li><strong style="color: #fff;">Path 2:</strong> N1 → N2(F) → N4(T) → N5 → N9 &nbsp;<em style="color: var(--muted);">[50 &lt; units ≤ 100]</em></li>
+                            <li><strong style="color: #fff;">Path 3:</strong> N1 → N2(F) → N4(F) → N6(T) → N7 → N9 &nbsp;<em style="color: var(--muted);">[100 &lt; units ≤ 150]</em></li>
+                            <li><strong style="color: #fff;">Path 4:</strong> N1 → N2(F) → N4(F) → N6(F) → N8 → N9 &nbsp;<em style="color: var(--muted);">[units &gt; 150]</em></li>
+                        </ul>
+                    </div>
                     </div>
 
                     <div class="section">
                         <div class="section-title"><span class="section-icon">📐</span> CFG for Electricity Bill</div>
-                        <div class="diagram-box">
-                            CFG — ELECTRICITY BILL CALCULATOR
-
-                            [N1: READ units]
-                            |
-                            ▼
-                            [N2: units ≤ 50?]
-                            /T \F
-                            ▼ ▼
-                            [N3: bill= [N4: units ≤ 100?]
-                            units*3] /T \F
-                            | ▼ ▼
-                            | [N5: bill= [N6: units ≤ 150?]
-                            | 150+(u-50) /T \F
-                            | *3.5] ▼ ▼
-                            | | [N7: bill= [N8: bill=
-                            | | 325+(u-100) 562.5+(u-150)
-                            | | *4.75] *6.50]
-                            | | | |
-                            \ | | /
-                            ─────────┴──────────┴────────────
-                            |
-                            ▼
-                            [N9: PRINT bill]
-
-                            Edges (E) = 12, Nodes (N) = 9
-                            V(G) = 12 - 9 + 2 = 5</div>
+                        <div class="mermaid" style="text-align: center; padding: 20px;">
+                            graph TD
+                                N1["N1: READ units"] --> N2{"N2: units <= 50?"}
+                                N2 -- T --> N3["N3: bill = units*3"]
+                                N2 -- F --> N4{"N4: units <= 100?"}
+                                N4 -- T --> N5["N5: bill = 150+(u-50)*3.5"]
+                                N4 -- F --> N6{"N6: units <= 150?"}
+                                N6 -- T --> N7["N7: bill = 325+(u-100)*4.75"]
+                                N6 -- F --> N8["N8: bill = 562.5+(u-150)*6.50"]
+                                N3 --> N9["N9: PRINT bill"]
+                                N5 --> N9
+                                N7 --> N9
+                                N8 --> N9
+                        </div>
+                        <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
+                            <em>Edges (E) = 12, Nodes (N) = 9 &nbsp; | &nbsp; V(G) = 12 - 9 + 2 = 5</em>
+                        </p>
                     </div>
 
                     <div class="section">
@@ -2256,28 +2293,26 @@
                     <div class="section">
                         <div class="section-title"><span class="section-icon">📐</span> Reengineering Process Diagram
                         </div>
-                        <div class="diagram-box">
-                            SOFTWARE REENGINEERING PROCESS
-
-                            FORWARD ENGINEERING (Normal):
-                            Requirements → Design → Implementation → Product
-                            ─────────────────────────────────────────────────►
-
-                            REVERSE ENGINEERING:
-                            Product → Code Analysis → Design Recovery → Requirements
-                            ◄─────────────────────────────────────────────────
-
-                            REENGINEERING (Full cycle):
-                            Existing Code
-                            |
-                            ▼ (Reverse Engineering)
-                            Recovered Design/Requirements
-                            |
-                            ▼ (Restructuring + Improvement)
-                            New/Better Design
-                            |
-                            ▼ (Forward Engineering)
-                            Improved Software Product</div>
+                        <div class="mermaid" style="text-align: center; padding: 20px;">
+                            graph TD
+                                subgraph "FORWARD ENGINEERING (Normal)"
+                                    Req[Requirements] --> Des[Design]
+                                    Des --> Imp[Implementation]
+                                    Imp --> Prod[Product]
+                                end
+                                
+                                subgraph "REVERSE ENGINEERING"
+                                    Prod2[Product] -.-> CodeA[Code Analysis]
+                                    CodeA -.-> DesR[Design Recovery]
+                                    DesR -.-> Req2[Requirements]
+                                end
+                                
+                                subgraph "REENGINEERING (Full Cycle)"
+                                    A[Existing Code] ==>|Reverse Engineering| B[Recovered Design/Requirements]
+                                    B ==>|Restructuring & Improvement| C[New/Better Design]
+                                    C ==>|Forward Engineering| D[Improved Software Product]
+                                end
+                        </div>
                     </div>
 
                     <div class="section">
@@ -2660,84 +2695,121 @@
                         <div class="section-title"><span class="section-icon">🔢</span> Numerical — Solved Example (from
                             your CSE306 paper)</div>
                         <div class="formula-box">
-                            PROBLEM: Embedded COCOMO project, size = 500 KLOC
-                            Developer 1: High experience in application AND programming
-                            Developer 2: Low application experience, High programming experience
+                            <p><strong style="color: #fff;">PROBLEM:</strong> Embedded COCOMO project, size = <span class="kw2">500 KLOC</span><br>
+                            <strong>Developer 1:</strong> High experience in application AND programming<br>
+                            <strong>Developer 2:</strong> Low application experience, High programming experience</p>
+                            
+                            <p style="margin-top: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--accent3);">
+                            <strong>Embedded COCOMO constants:</strong> <span class="kw2">a = 2.8</span>, <span class="kw2">b = 1.20</span>, <span class="kw2">c = 2.5</span>, <span class="kw2">d = 0.32</span>
+                            </p>
 
-                            Embedded COCOMO: a=2.8, b=1.20, c=2.5, d=0.32
+                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ BASIC COCOMO CALCULATION (Common for both):</h4>
+                            <div style="margin-left: 15px; margin-bottom: 15px;">
+                                <p><span class="f">E (Basic) = 2.8 × (500)^1.20</span></p>
+                                <p><strong>Step 1:</strong> 500^1.20 = 500^1 × 500^0.2 = 500 × 500^0.2<br>
+                                <span class="calc">500^0.2 = e^(0.2 × ln500) = e^(0.2 × 6.215) = e^1.243 ≈ 3.465</span><br>
+                                <strong>Result:</strong> 500 × 3.465 = <span class="kw2">1732.5</span></p>
+                                
+                                <p><strong>Step 2:</strong> E = 2.8 × 1732.5 = <strong style="color: #fff; font-size: 1.1em;">4851 person-months</strong></p>
 
-                            ──────────────────────────────────────────────
-                            BASIC COCOMO CALCULATION (Common for both):
-                            ──────────────────────────────────────────────
-                            E (Basic) = 2.8 × (500)^1.20
+                                <p><strong>Step 3:</strong> <span class="f">D = 2.5 × (4851)^0.32</span><br>
+                                <span class="calc">4851^0.32 = e^(0.32 × ln4851) = e^(0.32 × 8.487) = e^2.716 ≈ 15.12</span><br>
+                                <strong>Result:</strong> D = 2.5 × 15.12 = <strong style="color: #fff; font-size: 1.1em;">37.8 months ≈ 38 months</strong></p>
+                            </div>
 
-                            Step 1: 500^1.20
-                            = 500^1 × 500^0.2
-                            = 500 × 500^0.2
-                            500^0.2 = e^(0.2 × ln500) = e^(0.2 × 6.215) = e^1.243 ≈ 3.465
-                            = 500 × 3.465 = 1732.5
+                            <h4 style="color: var(--accent3); margin-top: 15px; padding-top: 15px; border-top: 1px dashed var(--accent3);">▶ INTERMEDIATE COCOMO — Cost Drivers:</h4>
+                            
+                            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 10px;">
+                                <strong style="color: #fff;">Developer 1 (High app + High prog experience):</strong>
+                                <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
+                                    <li>• Analysis Capability (High) → 0.86</li>
+                                    <li>• Application Experience (High) → 0.91</li>
+                                    <li>• S/W Engineer Capability (High) → 0.86</li>
+                                    <li>• Programming Experience (High) → 0.95</li>
+                                </ul>
+                                <p style="margin-top: 5px;">
+                                    <span class="f">EAF₁</span> = 0.86 × 0.91 × 0.86 × 0.95 ≈ <span class="kw2">0.638</span><br>
+                                    <span class="f">E₁</span> = 4851 × 0.638 ≈ <strong style="color: #fff; font-size: 1.1em;">3095 person-months</strong>
+                                </p>
+                            </div>
 
-                            Step 2: E = 2.8 × 1732.5 = 4851 person-months
+                            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                                <strong style="color: #fff;">Developer 2 (Low app + High prog experience):</strong>
+                                <ul style="list-style-type: none; padding-left: 0; margin-top: 5px;">
+                                    <li>• Analysis Capability (Nominal) → 1.00</li>
+                                    <li>• Application Experience (Low) → 1.13</li>
+                                    <li>• S/W Engineer Capability (Nominal) → 1.00</li>
+                                    <li>• Programming Experience (High) → 0.95</li>
+                                </ul>
+                                <p style="margin-top: 5px;">
+                                    <span class="f">EAF₂</span> = 1.00 × 1.13 × 1.00 × 0.95 ≈ <span class="kw2">1.0735</span><br>
+                                    <span class="f">E₂</span> = 4851 × 1.0735 ≈ <strong style="color: #fff; font-size: 1.1em;">5207 person-months</strong>
+                                </p>
+                            </div>
 
-                            Step 3: D = 2.5 × (4851)^0.32
-                            4851^0.32 = e^(0.32 × ln4851) = e^(0.32 × 8.487) = e^2.716 ≈ 15.12
-                            D = 2.5 × 15.12 = 37.8 months ≈ 38 months
-
-                            ──────────────────────────────────────────────────────
-                            INTERMEDIATE COCOMO — Cost Drivers from your paper:
-                            ──────────────────────────────────────────────────────
-                            Developer 1 (High app + High prog experience):
-                            From Cost Drivers Table:
-                            • Analysis Capability: High → 0.86
-                            • Application Experience: High → 0.91
-                            • S/W Engineer Capability: High → 0.86
-                            • Programming Experience: High → 0.95
-                            EAF₁ = 0.86 × 0.91 × 0.86 × 0.95 ≈ 0.638
-
-                            E₁ = 4851 × 0.638 ≈ 3095 person-months
-
-                            Developer 2 (Low app + High prog experience):
-                            • Analysis Capability: Nominal → 1.00
-                            • Application Experience: Low → 1.13
-                            • S/W Engineer Capability: Nominal → 1.00
-                            • Programming Experience: High → 0.95
-                            EAF₂ = 1.00 × 1.13 × 1.00 × 0.95 ≈ 1.0735
-
-                            E₂ = 4851 × 1.0735 ≈ 5207 person-months
-
-                            CONCLUSION: Developer 1 (experienced) needs less effort (3095 PM)
-                            Developer 2 (less experienced) needs more (5207 PM)</div>
+                            <div style="margin-top: 15px; padding: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); border-radius: 4px;">
+                                <strong style="color: #fff;">CONCLUSION:</strong><br>
+                                Developer 1 (experienced) needs less effort (<span class="kw2">3095 PM</span>)<br>
+                                Developer 2 (less experienced) needs more (<span class="kw2">5207 PM</span>)
+                            </div>
+                        </div>
                     </div>
 
                     <div class="section">
                         <div class="section-title"><span class="section-icon">🔢</span> Function Point Calculation
                             (AFPs) — From your papers</div>
                         <div class="formula-box">
-                            EXAMPLE from Set 1 Paper Q6:
-                            EIs=20, EOs=30, EQs=23, ILFs=6, EIFs=3
-                            Weights: EI=3, EO=5, EQ=3, ILF=10, EIF=7
+                            <p><strong style="color: #fff;">EXAMPLE from Set 1 Paper Q6:</strong><br>
+                            EIs = 20, EOs = 30, EQs = 23, ILFs = 6, EIFs = 3<br>
+                            Weights: EI=3, EO=5, EQ=3, ILF=10, EIF=7</p>
 
-                            STEP 1: UFP = (EI×3) + (EO×5) + (EQ×3) + (ILF×10) + (EIF×7)
-                            = (20×3) + (30×5) + (23×3) + (6×10) + (3×7)
-                            = 60 + 150 + 69 + 60 + 21
-                            UFP = 360
+                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 1: Unadjusted Function Points (UFP)</h4>
+                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                                <p><span class="f">UFP = (EI×3) + (EO×5) + (EQ×3) + (ILF×10) + (EIF×7)</span><br>
+                                <span class="calc">= (20×3) + (30×5) + (23×3) + (6×10) + (3×7)</span><br>
+                                <span class="calc">= 60 + 150 + 69 + 60 + 21</span></p>
+                                <strong style="color: #fff; font-size: 1.1em;">UFP = 360</strong>
+                            </div>
 
-                            STEP 2: VAF Responses (14 factors):
-                            4 factors = "Not Influential" → score = 0 → 4×0 = 0
-                            4 factors = "Significant" → score = 4 → 4×4 = 16
-                            6 factors = "Average" → score = 3 → 6×3 = 18
-                            Total GSC (General System Characteristics) = 0+16+18 = 34
+                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 2: General System Characteristics (GSC)</h4>
+                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                                <p><strong>VAF Responses (14 factors):</strong><br>
+                                4 factors = "Not Influential" → score = 0 → <span class="calc">4×0 = 0</span><br>
+                                4 factors = "Significant" → score = 4 → <span class="calc">4×4 = 16</span><br>
+                                6 factors = "Average" → score = 3 → <span class="calc">6×3 = 18</span></p>
+                                <strong style="color: #fff; font-size: 1.1em;">Total GSC = 0 + 16 + 18 = 34</strong>
+                            </div>
 
-                            STEP 3: CAF = 0.65 + (0.01 × GSC) = 0.65 + (0.01 × 34) = 0.65 + 0.34 = 0.99
+                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 3: Complexity Adjustment Factor (CAF)</h4>
+                            <div style="margin-left: 15px; background: rgba(0,0,0,0.2); padding: 10px 15px; border-radius: 8px;">
+                                <p><span class="f">CAF = 0.65 + (0.01 × GSC)</span><br>
+                                <span class="calc">= 0.65 + (0.01 × 34) = 0.65 + 0.34</span></p>
+                                <strong style="color: #fff; font-size: 1.1em;">CAF = 0.99</strong>
+                            </div>
 
-                            STEP 4: AFP = UFP × CAF = 360 × 0.99 = 356.4 ≈ 356 Function Points
+                            <h4 style="color: var(--accent3); margin-top: 15px;">▶ STEP 4: Adjusted Function Points (AFP)</h4>
+                            <div style="margin-left: 15px; background: rgba(16, 185, 129, 0.15); border-left: 4px solid var(--accent3); padding: 10px 15px; border-radius: 4px;">
+                                <p><span class="f">AFP = UFP × CAF</span><br>
+                                <span class="calc">= 360 × 0.99 = 356.4</span></p>
+                                <strong style="color: #fff; font-size: 1.2em;">AFP ≈ 356 Function Points</strong>
+                            </div>
 
-                            ─────────────────────────────────────────
-                            VAF SCALE (memorize!):
-                            0 = No influence 1 = Incidental
-                            2 = Moderate 3 = Average
-                            4 = Significant 5 = Essential/Strong
-                            ─────────────────────────────────────────</div>
+                            <div style="margin-top: 20px; padding: 15px; border: 1px dashed var(--accent3); border-radius: 8px;">
+                                <strong style="color: #fff;">📌 VAF SCALE (memorize!):</strong>
+                                <table style="width: 100%; margin-top: 10px; text-align: center;">
+                                    <tr>
+                                        <td>0 = No influence</td>
+                                        <td>1 = Incidental</td>
+                                        <td>2 = Moderate</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3 = Average</td>
+                                        <td>4 = Significant</td>
+                                        <td>5 = Essential/Strong</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="section">
