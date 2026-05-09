@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SE Exam Prep — SRM University AP | CSE305/306</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:wght@300;400;500;700&display=swap');
+
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2236;
+            --accent: #f97316;
+            --accent2: #3b82f6;
+            --accent3: #10b981;
+            --accent4: #a855f7;
+            --accent5: #f43f5e;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --border: #1e2d47;
+            --code-bg: #0d1b2e;
+            --highlight: rgba(249, 115, 22, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0a0e1a 0%, #111827 50%, #0f172a 100%);
+            border-bottom: 2px solid var(--accent);
+            padding: 40px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent);
+            letter-spacing: -1px;
+        }
+
+        .header .subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-top: 6px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .badges {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            color: var(--accent2);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* NAV / TOC */
+        .toc {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 60px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .toc a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .toc a:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            background: var(--highlight);
+        }
+
+        /* MAIN */
+        .main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 40px 80px;
+        }
+
+        /* TOPIC CARD */
+        .topic {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 48px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .topic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+        }
+
+        .topic-header {
+            padding: 28px 36px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .topic-num {
+            background: var(--accent);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.85rem;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .topic-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            flex: 1;
+        }
+
+        .topic-tags {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid;
+        }
+
+        .tag.hot {
+            color: var(--accent5);
+            border-color: var(--accent5);
+            background: rgba(244, 63, 94, 0.1);
+        }
+
+        .tag.num {
+            color: var(--accent3);
+            border-color: var(--accent3);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .tag.dia {
+            color: var(--accent4);
+            border-color: var(--accent4);
+            background: rgba(168, 85, 247, 0.1);
+        }
+
+        .tag.def {
+            color: var(--accent2);
+            border-color: var(--accent2);
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .expand-icon {
+            color: var(--muted);
+            font-size: 1.2rem;
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+
+        .topic.open .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .topic-body {
+            display: none;
+            padding: 0 36px 36px;
+        }
+
+        .topic.open .topic-body {
+            display: block;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-top: 28px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .section-icon {
+            font-size: 1rem;
+        }
+
+        /* EXAM ANSWER BOX */
+        .exam-box {
+            background: var(--code-bg);
+            border: 1px solid var(--accent2);
+            border-left: 4px solid var(--accent2);
+            border-radius: 10px;
+            padding: 22px 24px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .exam-box::before {
+            content: '✍️ EXAM ANSWER';
+            position: absolute;
+            top: -11px;
+            left: 16px;
+            background: var(--accent2);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .exam-box h3 {
+            color: var(--accent2);
+            font-size: 1rem;
+            margin: 14px 0 6px;
+        }
+
+        .exam-box h4 {
+            color: var(--accent3);
+            font-size: 0.9rem;
+            margin: 10px 0 4px;
+        }
+
+        .exam-box ul,
+        .exam-box ol {
+            padding-left: 20px;
+        }
+
+        .exam-box li {
+            margin-bottom: 4px;
+        }
+
+        .kw {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .kw2 {
+            color: var(--accent3);
+            font-weight: 700;
+        }
+
+        .kw3 {
+            color: var(--accent4);
+            font-weight: 700;
+        }
+
+        /* DIAGRAM */
+        .diagram-box {
+            background: #050d1a;
+            border: 1px solid var(--accent4);
+            border-radius: 10px;
+            padding: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: #c4d4e8;
+            overflow-x: auto;
+            white-space: pre;
+            position: relative;
+        }
+
+        .diagram-box::before {
+            content: '📐 DIAGRAM';
+            position: absolute;
+            top: -11px;
+            left: 16px;
+            background: var(--accent4);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* FORMULA */
+        .formula-box {
+            background: rgba(16, 185, 129, 0.07);
+            border: 1px solid var(--accent3);
+            border-radius: 10px;
+            padding: 20px 24px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #a7f3d0;
+            line-height: 1.9;
+        }
+
+        .formula-box .f {
+            color: var(--accent3);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .formula-box .calc {
+            color: #fcd34d;
+            margin-left: 16px;
+        }
+
+        /* MEMORY TRICK */
+        .trick-box {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px solid var(--accent4);
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .trick-box .mnemonic {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--accent4);
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        /* INSIGHT */
+        .insight-box {
+            background: rgba(249, 115, 22, 0.08);
+            border: 1px solid var(--accent);
+            border-radius: 10px;
+            padding: 14px 20px;
+            font-size: 0.88rem;
+            color: #fed7aa;
+        }
+
+        .insight-box strong {
+            color: var(--accent);
+        }
+
+        /* PRACTICE Q */
+        .practice-box {
+            background: rgba(59, 130, 246, 0.07);
+            border: 1px dashed var(--accent2);
+            border-radius: 10px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: #bfdbfe;
+            font-style: italic;
+        }
+
+        .practice-box strong {
+            color: var(--accent2);
+            font-style: normal;
+        }
+
+        /* INFO GRID */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .info-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .info-card h4 {
+            color: var(--accent2);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            margin: 10px 0;
+        }
+
+        th {
+            background: var(--surface2);
+            color: var(--accent2);
+            padding: 8px 12px;
+            text-align: left;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 7px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        tr:hover td {
+            background: var(--highlight);
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 24px 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .toc {
+                padding: 12px 16px;
+            }
+
+            .main {
+                padding: 20px 16px 60px;
+            }
+
+            .topic-header {
+                padding: 18px 20px 14px;
+            }
+
+            .topic-body {
+                padding: 0 20px 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .diagram-box {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>⚡ SE Exam Prep</h1>
+        <div class="subtitle">SRM University AP · CSE305 / CSE306 · Software Engineering</div>
+        <div class="badges">
+            <span class="badge">📄 Based on May 2024 & 2025 Papers</span>
+            <span class="badge">16 Topics Covered</span>
+            <span class="badge">Exam-Ready Answers</span>
+            <span class="badge">Numericals + Diagrams</span>
+        </div>
+    </div>
+
+    <nav class="toc">
+        <a href="#t1">1. Process Models</a>
+        <a href="#t2">2. SRS</a>
+        <a href="#t3">3. Agile & Agility</a>
+        <a href="#t4">4. Requirements</a>
+        <a href="#t5">5. Feasibility</a>
+        <a href="#t6">6. Petri Nets & DD</a>
+        <a href="#t7">7. Architecture</a>
+        <a href="#t8">8. UML Diagrams</a>
+        <a href="#t9">9. Aggregation & Association</a>
+        <a href="#t10">10. White/Black Box Testing</a>
+        <a href="#t11">11. Cyclomatic Complexity</a>
+        <a href="#t12">12. Unit & Integration Testing</a>
+        <a href="#t13">13. Reverse & Forward Engineering</a>
+        <a href="#t14">14. SCM & Change Mgmt</a>
+        <a href="#t15">15. SQA</a>
+        <a href="#t16">16. COCOMO Model</a>
+    </nav>
+
+    <div class="main">
+
+        <!-- ===== TOPIC 1 ===== -->
+        <div class="topic" id="t1">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">01</div>
+                <div>
+                    <div class="topic-title">Software Process Models</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 HOT TOPIC</span>
+                        <span class="tag dia">DIAGRAM</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p>A <span class="kw">Software Process Model</span> is a simplified description of the steps
+                        followed to build software — from planning to delivery. It defines the <span class="kw">order of
+                            phases</span>, activities, and outputs. Different models suit different project sizes and
+                        requirements.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Software Process Models</h3>
+                        <p>A software process model defines the framework for building software. The major models are:
+                        </p>
+
+                        <h4>1. Waterfall Model</h4>
+                        <ul>
+                            <li>Linear, sequential approach — each phase completes before the next begins</li>
+                            <li>Phases: <span class="kw">Requirements → Design → Implementation → Testing →
+                                    Maintenance</span></li>
+                            <li><b>Advantages:</b> Simple, well-documented, easy to manage</li>
+                            <li><b>Disadvantages:</b> No flexibility; changes are expensive; testing is too late</li>
+                            <li><b>Best for:</b> Well-defined, stable requirements</li>
+                        </ul>
+
+                        <h4>2. Iterative & Incremental Model</h4>
+                        <ul>
+                            <li>Software is built in <span class="kw">small cycles (iterations)</span>; each adds
+                                functionality</li>
+                            <li>Early versions are incomplete but working</li>
+                            <li><b>Advantages:</b> Risk reduced early; customer feedback incorporated; partial delivery
+                                possible</li>
+                            <li><b>Best for:</b> Large projects with evolving requirements</li>
+                        </ul>
+
+                        <h4>3. Spiral Model</h4>
+                        <ul>
+                            <li>Combines Waterfall + Prototyping with <span class="kw">risk analysis</span> at every
+                                cycle</li>
+                            <li>Four quadrants per spiral: Planning, Risk Analysis, Engineering, Evaluation</li>
+                            <li><b>Best for:</b> High-risk, large-scale projects</li>
+                        </ul>
+
+                        <h4>4. Prototype Model</h4>
+                        <ul>
+                            <li>A <span class="kw">working prototype</span> is built early to clarify requirements</li>
+                            <li>Prototype is refined based on user feedback until final product is built</li>
+                            <li><b>Best for:</b> Unclear requirements; user-interface-heavy systems</li>
+                        </ul>
+
+                        <h4>5. Agile Model</h4>
+                        <ul>
+                            <li>Iterative development in short <span class="kw">sprints (2–4 weeks)</span></li>
+                            <li>Emphasizes collaboration, adaptability, and working software</li>
+                            <li>Examples: Scrum, XP, Kanban</li>
+                            <li><b>Best for:</b> Dynamic, changing requirements</li>
+                        </ul>
+
+                        <h4>6. RAD (Rapid Application Development)</h4>
+                        <ul>
+                            <li>Focus on <span class="kw">speed</span>; uses reusable components and tools</li>
+                            <li>Phases: Business Modeling → Data Modeling → Process Modeling → Application Generation →
+                                Testing</li>
+                            <li><b>Best for:</b> Short project timelines (60–90 days)</li>
+                        </ul>
+
+                        <h4>Comparison Table</h4>
+                        <table>
+                            <tr>
+                                <th>Model</th>
+                                <th>Flexibility</th>
+                                <th>Risk Handling</th>
+                                <th>Best For</th>
+                            </tr>
+                            <tr>
+                                <td>Waterfall</td>
+                                <td>Low</td>
+                                <td>Poor</td>
+                                <td>Fixed requirements</td>
+                            </tr>
+                            <tr>
+                                <td>Iterative</td>
+                                <td>Medium</td>
+                                <td>Good</td>
+                                <td>Large evolving projects</td>
+                            </tr>
+                            <tr>
+                                <td>Spiral</td>
+                                <td>High</td>
+                                <td>Excellent</td>
+                                <td>High-risk projects</td>
+                            </tr>
+                            <tr>
+                                <td>Prototype</td>
+                                <td>High</td>
+                                <td>Medium</td>
+                                <td>Unclear requirements</td>
+                            </tr>
+                            <tr>
+                                <td>Agile</td>
+                                <td>Very High</td>
+                                <td>Good</td>
+                                <td>Fast-changing needs</td>
+                            </tr>
+                            <tr>
+                                <td>RAD</td>
+                                <td>Medium</td>
+                                <td>Low</td>
+                                <td>Short deadlines</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> Waterfall Model Diagram</div>
+                    <div class="diagram-box">
+                        ┌─────────────────────────┐
+                        │ Requirements Phase │
+                        └────────────┬────────────┘
+                        ↓
+                        ┌─────────────────────────┐
+                        │ System Design │
+                        └────────────┬────────────┘
+                        ↓
+                        ┌─────────────────────────┐
+                        │ Implementation/Coding │
+                        └────────────┬────────────┘
+                        ↓
+                        ┌─────────────────────────┐
+                        │ Testing & Integration │
+                        └────────────┬────────────┘
+                        ↓
+                        ┌─────────────────────────┐
+                        │ Deployment/Maintenance │
+                        └─────────────────────────┘
+                        ← Each phase must complete before next begins →</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>Remember the 6 models with: <span class="mnemonic">W I S P A R</span></p>
+                        <p><b>W</b>aterfall · <b>I</b>terative · <b>S</b>piral · <b>P</b>rototype · <b>A</b>gile ·
+                            <b>R</b>AD
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>From your papers:</strong> Arrear paper Q7 asked about Prototype
+                        model. Set 2 Q1 asked about hardware vs software failure curve (connected to process
+                        understanding). Expect 1 question asking to "explain any two/three process models" or compare
+                        them.</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Compare the Waterfall model and the Iterative &
+                        Incremental model. State the advantages of iterative approach over sequential approach and
+                        explain why unified process is called iterative and incremental. [10 marks]</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 2 ===== -->
+        <div class="topic" id="t2">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">02</div>
+                <div>
+                    <div class="topic-title">SRS — Software Requirements Specification</div>
+                    <div class="topic-tags">
+                        <span class="tag def">DEFINITIONS</span>
+                        <span class="tag hot">🔥 HOT TOPIC</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">SRS = Software Requirements Specification</span>. It is a formal document that
+                        completely describes what a software system should do — its functions, constraints, and behavior
+                        — <em>without</em> describing how it will be implemented.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>SRS — Definition & Contents</h3>
+
+                        <h4>Definition</h4>
+                        <p>A <span class="kw">Software Requirements Specification (SRS)</span> is a comprehensive
+                            document that describes the intended purpose, environment, constraints, and functional
+                            behavior of a software system. It acts as a <span class="kw">contract between client and
+                                developer</span>.</p>
+
+                        <h4>Characteristics of a Good SRS (IEEE 830)</h4>
+                        <ul>
+                            <li><span class="kw">Complete</span> — All requirements are described</li>
+                            <li><span class="kw">Consistent</span> — No contradictions between requirements</li>
+                            <li><span class="kw">Unambiguous</span> — Each requirement has one interpretation</li>
+                            <li><span class="kw">Verifiable</span> — Can be tested</li>
+                            <li><span class="kw">Modifiable</span> — Can be changed without affecting others</li>
+                            <li><span class="kw">Traceable</span> — Each requirement can be traced to a source</li>
+                            <li><span class="kw">Ranked</span> — Prioritized by importance</li>
+                        </ul>
+
+                        <h4>Structure of an SRS Document</h4>
+                        <ol>
+                            <li><b>Introduction</b> — Purpose, scope, definitions</li>
+                            <li><b>Overall Description</b> — Product perspective, user characteristics, constraints</li>
+                            <li><b>Functional Requirements</b> — What the system will do</li>
+                            <li><b>Non-Functional Requirements</b> — Performance, security, reliability</li>
+                            <li><b>External Interface Requirements</b> — UI, hardware, software interfaces</li>
+                            <li><b>Appendices</b> — Assumptions, data dictionary</li>
+                        </ol>
+
+                        <h4>Importance of SRS</h4>
+                        <ul>
+                            <li>Acts as a <span class="kw">blueprint</span> for development</li>
+                            <li>Reduces misunderstandings between stakeholders</li>
+                            <li>Basis for testing and validation</li>
+                            <li>Helps in project estimation and planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>Good SRS = <span class="mnemonic">C C U V M T R</span></p>
+                        <p><b>C</b>omplete · <b>C</b>onsistent · <b>U</b>nambiguous · <b>V</b>erifiable ·
+                            <b>M</b>odifiable · <b>T</b>raceable · <b>R</b>anked
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> What is SRS? List the characteristics of a good SRS
+                        document and explain the standard structure of an SRS with an example. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 3 ===== -->
+        <div class="topic" id="t3">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">03</div>
+                <div>
+                    <div class="topic-title">Agility & Agile Process (5 P's + Cost of Change)</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 VERY HOT — SET 1 Q1</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">Agility</span> is the ability of a software team to quickly respond to change.
+                        The <span class="kw">Agile Process</span> is a group of methodologies based on iterative
+                        development, collaboration, and flexibility. It's built on the <span class="kw">Agile Manifesto
+                            (2001)</span>.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Agility and Agile Process</h3>
+
+                        <h4>Agility — Definition</h4>
+                        <p>Agility refers to the ability to efficiently and effectively respond to change. An <span
+                                class="kw">agile team</span> is one that communicates well, delivers software
+                            incrementally, and adapts to changing customer needs rapidly.</p>
+
+                        <h4>Agile Manifesto — 4 Core Values</h4>
+                        <ul>
+                            <li><span class="kw">Individuals & interactions</span> over processes & tools</li>
+                            <li><span class="kw">Working software</span> over comprehensive documentation</li>
+                            <li><span class="kw">Customer collaboration</span> over contract negotiation</li>
+                            <li><span class="kw">Responding to change</span> over following a plan</li>
+                        </ul>
+
+                        <h4>Five P's of Agility</h4>
+                        <ul>
+                            <li><span class="kw">People</span> — Skilled, self-organized team with collaboration mindset
+                            </li>
+                            <li><span class="kw">Process</span> — Iterative, incremental development with continuous
+                                feedback</li>
+                            <li><span class="kw">Project</span> — Planning is adaptive; scope changes are welcomed</li>
+                            <li><span class="kw">Product</span> — Working software is the primary measure of progress
+                            </li>
+                            <li><span class="kw">Place</span> — Collocated or collaborative workspace that promotes
+                                communication</li>
+                        </ul>
+
+                        <h4>Cost of Change Graph — Agile vs Traditional</h4>
+                        <p>In <span class="kw">traditional models</span> (Waterfall), the cost of making a change grows
+                            <span class="kw">exponentially</span> as the project progresses — changes in maintenance are
+                            100x costlier than in requirements phase.
+                        </p>
+                        <p>In <span class="kw">Agile</span>, the cost of change remains <span class="kw">relatively
+                                flat</span> throughout the project because of continuous testing, refactoring, and short
+                            iterations.</p>
+
+                        <h4>Disadvantage of Agile over Traditional</h4>
+                        <ul>
+                            <li>Difficult to predict final cost and schedule upfront</li>
+                            <li>Requires <span class="kw">constant customer involvement</span> — not always possible
+                            </li>
+                            <li>Not suitable for large distributed teams</li>
+                            <li>Documentation is often minimal, making maintenance harder</li>
+                            <li>Scope creep risk due to continuous changes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> Cost of Change Graph</div>
+                    <div class="diagram-box">
+                        COST OF CHANGE vs. TIME
+
+                        Cost
+                        ^
+                        | Traditional (Exponential)
+                        | ╱╲
+                        | ╱ ╲
+                        | ╱ ↑ Very High
+                        | ╱ |
+                        | ╱ |
+                        | Agile (Flat) ________________________
+                        | ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─ ─
+                        +------------------------------------------→ Time
+                        Req Design Code Test Deploy Maint
+
+                        KEY INSIGHT:
+                        • Traditional: Cost ∝ e^(phase) [Exponential growth]
+                        • Agile: Cost ≈ constant [Flat curve due to continuous iteration]</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>5 P's = <span class="mnemonic">P P P P P</span></p>
+                        <p><b>P</b>eople · <b>P</b>rocess · <b>P</b>roject · <b>P</b>roduct · <b>P</b>lace</p>
+                        <p style="margin-top:8px">Think: <em>"People Process Projects to deliver Products in a
+                                Place"</em></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>Exact question from Set 1 Paper Q1 (10 marks):</strong> "With the
+                        help of a clear diagram explain the agility and the cost of change graph for a software. What
+                        are the five P's of agility? What is the major disadvantage of agile methodology over the
+                        traditional approach?" — This question is almost certain to repeat!</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> A company is developing an inventory tracking system
+                        using Agile methodology. How can Agile handle mid-sprint feature additions? Describe how sprint
+                        reviews and feedback refine the product. Also draw a Level 1 DFD for the system. [10 marks]
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 4 ===== -->
+        <div class="topic" id="t4">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">04</div>
+                <div>
+                    <div class="topic-title">Software Requirements: Functional & Non-Functional</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 HOT TOPIC</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">Functional Requirements</span> describe WHAT the system should do (features,
+                        functions, behaviors). <span class="kw">Non-Functional Requirements</span> describe HOW WELL it
+                        should do it (performance, security, reliability).</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Software Requirements</h3>
+                        <p>A <span class="kw">software requirement</span> is a condition or capability that a system
+                            must have to satisfy user needs. Requirements are divided into two major types:</p>
+
+                        <h4>1. Functional Requirements</h4>
+                        <p>Describe the <span class="kw">functions and features</span> the system must perform.</p>
+                        <ul>
+                            <li>Define system behavior for specific inputs and conditions</li>
+                            <li>Directly visible to the end user</li>
+                            <li>Examples: "The system shall allow users to log in", "The system shall generate monthly
+                                reports"</li>
+                        </ul>
+                        <p><b>For a Library System:</b></p>
+                        <ul>
+                            <li>The system shall allow members to search for books</li>
+                            <li>The system shall issue and return books</li>
+                            <li>The system shall send overdue reminders</li>
+                        </ul>
+
+                        <h4>2. Non-Functional Requirements</h4>
+                        <p>Describe <span class="kw">quality attributes</span> (constraints on how the system performs).
+                        </p>
+                        <table>
+                            <tr>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                            <tr>
+                                <td>Performance</td>
+                                <td>Speed/response time</td>
+                                <td>Page loads in &lt;2 seconds</td>
+                            </tr>
+                            <tr>
+                                <td>Security</td>
+                                <td>Data protection</td>
+                                <td>All passwords must be encrypted</td>
+                            </tr>
+                            <tr>
+                                <td>Reliability</td>
+                                <td>System uptime</td>
+                                <td>99.9% availability</td>
+                            </tr>
+                            <tr>
+                                <td>Scalability</td>
+                                <td>Handle growth</td>
+                                <td>Support 10,000 users</td>
+                            </tr>
+                            <tr>
+                                <td>Usability</td>
+                                <td>Ease of use</td>
+                                <td>UI operable without training</td>
+                            </tr>
+                            <tr>
+                                <td>Portability</td>
+                                <td>Platform independence</td>
+                                <td>Runs on Windows, Linux, macOS</td>
+                            </tr>
+                            <tr>
+                                <td>Maintainability</td>
+                                <td>Easy to modify</td>
+                                <td>Modular code structure</td>
+                            </tr>
+                        </table>
+
+                        <h4>Requirements Elicitation Techniques</h4>
+                        <ul>
+                            <li><span class="kw">Interviews</span> — Direct Q&A with stakeholders</li>
+                            <li><span class="kw">Questionnaires</span> — Structured surveys</li>
+                            <li><span class="kw">Observation</span> — Watching users work</li>
+                            <li><span class="kw">Workshops/JAD</span> — Joint Application Development sessions</li>
+                            <li><span class="kw">Prototyping</span> — Build a model to elicit feedback</li>
+                            <li><span class="kw">Use Cases</span> — Scenario-based elicitation</li>
+                            <li><span class="kw">Brainstorming</span> — Group idea generation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>Non-Functional = <span class="mnemonic">P S R S U P M</span></p>
+                        <p><b>P</b>erformance · <b>S</b>ecurity · <b>R</b>eliability · <b>S</b>calability ·
+                            <b>U</b>sability · <b>P</b>ortability · <b>M</b>aintainability
+                        </p>
+                        <p style="margin-top:8px">Sentence: <em>"Please Secure Really Scalable, Usable, Portable
+                                Machines"</em></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Explain the Requirements Elicitation process in
+                        software engineering. List any four standard elicitation techniques. Write two advantages and
+                        two disadvantages of Requirements Elicitation. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 5 ===== -->
+        <div class="topic" id="t5">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">05</div>
+                <div>
+                    <div class="topic-title">Feasibility Studies</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 SET 2 Q2</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p>A <span class="kw">Feasibility Study</span> is conducted at the very beginning of a project to
+                        determine whether the proposed system is <em>worth building</em>. It evaluates the project from
+                        multiple angles — technical, financial, time, and legal.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Feasibility Study in Software Project Management</h3>
+
+                        <h4>Need for Feasibility Study</h4>
+                        <ul>
+                            <li>To <span class="kw">avoid wasting resources</span> on impractical projects</li>
+                            <li>To identify potential risks early</li>
+                            <li>To make an <span class="kw">informed go/no-go decision</span></li>
+                            <li>To understand constraints before committing to development</li>
+                        </ul>
+
+                        <h4>Types of Feasibility Study</h4>
+
+                        <h4>1. Technical Feasibility</h4>
+                        <ul>
+                            <li>Checks whether the technology needed is <span class="kw">available and capable</span>
+                            </li>
+                            <li>Evaluates hardware, software, tools, and team skills</li>
+                            <li>Example: Can the existing infrastructure support real-time data processing?</li>
+                        </ul>
+
+                        <h4>2. Economic Feasibility (Cost-Benefit Analysis)</h4>
+                        <ul>
+                            <li>Compares the <span class="kw">cost of development vs. benefits gained</span></li>
+                            <li>Includes ROI (Return on Investment), NPV, payback period</li>
+                            <li>Example: Will revenue from the new system exceed development cost within 2 years?</li>
+                        </ul>
+
+                        <h4>3. Operational Feasibility</h4>
+                        <ul>
+                            <li>Checks if the system will be <span class="kw">accepted and used</span> by end users</li>
+                            <li>Considers change management and user training needs</li>
+                            <li>Example: Will employees adapt to the new inventory system?</li>
+                        </ul>
+
+                        <h4>4. Schedule Feasibility (Time Feasibility)</h4>
+                        <ul>
+                            <li>Determines if the project can be completed <span class="kw">within the required
+                                    timeframe</span></li>
+                            <li>Checks resource availability and timeline realism</li>
+                            <li>Example: Can a functional prototype be delivered in 3 months?</li>
+                        </ul>
+
+                        <h4>5. Legal Feasibility</h4>
+                        <ul>
+                            <li>Ensures the project <span class="kw">complies with laws</span> and regulations</li>
+                            <li>Considers copyright, data privacy (GDPR), licenses</li>
+                        </ul>
+
+                        <h4>Output of Feasibility Study</h4>
+                        <p>A <span class="kw">Feasibility Report</span> that recommends: GO (proceed), NO-GO (abandon),
+                            or MODIFY (change scope)</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p>5 Types = <span class="mnemonic">T E O S L</span></p>
+                        <p><b>T</b>echnical · <b>E</b>conomic · <b>O</b>perational · <b>S</b>chedule · <b>L</b>egal</p>
+                        <p style="margin-top:8px"><em>"Teams Earn Outstanding Success Legally"</em></p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>From Set 2 Q2 (10 marks):</strong> "What is the need for a
+                        feasibility study in the Software Project Management Process? Explain any four types of
+                        feasibility study in Software Project Development." — Very common 10-mark question. Write all
+                        4-5 types with examples.</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> A startup wants to build an online exam platform for
+                        50,000 students. Conduct a feasibility study for this project covering all types of feasibility.
+                        [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 6 ===== -->
+        <div class="topic" id="t6">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">06</div>
+                <div>
+                    <div class="topic-title">Petri Nets & Data Dictionary</div>
+                    <div class="topic-tags">
+                        <span class="tag dia">DIAGRAM</span>
+                        <span class="tag def">DEFINITIONS</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p>A <span class="kw">Petri Net</span> is a mathematical/graphical tool used to model concurrent,
+                        parallel, and distributed systems. A <span class="kw">Data Dictionary</span> is a structured
+                        repository of metadata about all data elements in a system.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Petri Nets</h3>
+                        <p>A <span class="kw">Petri Net</span> is a directed bipartite graph consisting of:</p>
+                        <ul>
+                            <li><span class="kw">Places (circles)</span> — Represent conditions or states</li>
+                            <li><span class="kw">Transitions (rectangles/bars)</span> — Represent events or actions</li>
+                            <li><span class="kw">Arcs (arrows)</span> — Connect places to transitions (and vice versa)
+                            </li>
+                            <li><span class="kw">Tokens (dots in circles)</span> — Represent current state/resources
+                            </li>
+                        </ul>
+
+                        <h4>Firing Rule</h4>
+                        <p>A transition <span class="kw">fires</span> when ALL input places have at least one token.
+                            After firing, tokens are consumed from inputs and produced in outputs.</p>
+
+                        <h4>Uses of Petri Nets</h4>
+                        <ul>
+                            <li>Modeling <span class="kw">concurrent processes</span></li>
+                            <li>Detecting deadlocks and race conditions</li>
+                            <li>Workflow modeling in business processes</li>
+                        </ul>
+
+                        <h3 style="margin-top:20px">Data Dictionary</h3>
+                        <p>A <span class="kw">Data Dictionary</span> is a centralized list of all data elements used in
+                            a system with their names, types, sizes, and descriptions.</p>
+
+                        <h4>Contents of a Data Dictionary Entry</h4>
+                        <ul>
+                            <li><span class="kw">Name</span> — Unique identifier of data element</li>
+                            <li><span class="kw">Alias</span> — Other names used</li>
+                            <li><span class="kw">Description</span> — What the element represents</li>
+                            <li><span class="kw">Type</span> — Integer, String, Boolean, etc.</li>
+                            <li><span class="kw">Length/Size</span> — Field size</li>
+                            <li><span class="kw">Range/Values</span> — Valid range or allowed values</li>
+                            <li><span class="kw">Used In</span> — Which processes/DFDs use it</li>
+                        </ul>
+
+                        <h4>Example — SFC (SRM Fee Calculator) Data Dictionary</h4>
+                        <table>
+                            <tr>
+                                <th>Data Element</th>
+                                <th>Type</th>
+                                <th>Range</th>
+                                <th>Description</th>
+                            </tr>
+                            <tr>
+                                <td>SRMJEE_Rank</td>
+                                <td>Integer</td>
+                                <td>1–25000</td>
+                                <td>Student's SRMJEE entrance rank</td>
+                            </tr>
+                            <tr>
+                                <td>Branch</td>
+                                <td>Enum</td>
+                                <td>CSE/ECE/MECH/EEE/Civil</td>
+                                <td>Selected branch of study</td>
+                            </tr>
+                            <tr>
+                                <td>Age</td>
+                                <td>Integer</td>
+                                <td>18–23</td>
+                                <td>Student's age in years</td>
+                            </tr>
+                            <tr>
+                                <td>Accommodation</td>
+                                <td>Enum</td>
+                                <td>AC / Non-AC</td>
+                                <td>Type of hostel room</td>
+                            </tr>
+                            <tr>
+                                <td>Meal_Option</td>
+                                <td>Enum</td>
+                                <td>Veg / Non-Veg</td>
+                                <td>Food preference</td>
+                            </tr>
+                            <tr>
+                                <td>Gender</td>
+                                <td>Enum</td>
+                                <td>Male/Female/Other</td>
+                                <td>Student's gender</td>
+                            </tr>
+                            <tr>
+                                <td>Annual_Fee</td>
+                                <td>Float</td>
+                                <td>&gt; 0</td>
+                                <td>Calculated total annual fee</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> Petri Net Diagram</div>
+                    <div class="diagram-box">
+                        PETRI NET EXAMPLE: Simple Process
+
+                        Token(s)
+                        ●
+                        |
+                        ┌──────▼──────┐ ┌─────────────────┐ ┌─────────────┐
+                        │ Place P1 │─────▶│ Transition T1 │─────▶│ Place P2 │
+                        │ (Request │ │ (Process Req) │ │ (Complete) │
+                        │ Received) │ └─────────────────┘ └─────────────┘
+                        └─────────────┘
+
+                        NOTATION:
+                        ○ = Place (circle) ■ = Transition (bar/rectangle)
+                        ● = Token in place → = Arc (directed edge)
+
+                        FIRING: T1 fires because P1 has a token (●)
+                        → Token moves from P1 to P2</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Write the data dictionary for the BIRC (Bank Interest
+                        Rate Calculator) software system that reads SRMJEE rank, loan amount, age, gender, and family
+                        annual income. [5 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 7 ===== -->
+        <div class="topic" id="t7">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">07</div>
+                <div>
+                    <div class="topic-title">Software Architectural Designs</div>
+                    <div class="topic-tags">
+                        <span class="tag def">DEFINITIONS</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">Software Architecture</span> is the high-level structure of a software system —
+                        how components are organized, interact, and communicate. It's the blueprint before coding
+                        begins.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Software Architectural Styles</h3>
+
+                        <h4>1. Layered Architecture</h4>
+                        <ul>
+                            <li>System divided into <span class="kw">layers</span> (Presentation → Business Logic → Data
+                                Access → Database)</li>
+                            <li>Each layer only communicates with adjacent layers</li>
+                            <li>Used in: Web applications, OS design</li>
+                        </ul>
+
+                        <h4>2. Client-Server Architecture</h4>
+                        <ul>
+                            <li><span class="kw">Client</span> requests services; <span class="kw">Server</span>
+                                provides them</li>
+                            <li>Centralized control; easy to manage</li>
+                            <li>Used in: Web browsers, email systems, ATMs</li>
+                        </ul>
+
+                        <h4>3. MVC (Model-View-Controller)</h4>
+                        <ul>
+                            <li><span class="kw">Model</span> — Data and business logic</li>
+                            <li><span class="kw">View</span> — User interface presentation</li>
+                            <li><span class="kw">Controller</span> — Handles user input, updates Model and View</li>
+                            <li>Used in: Web frameworks (Django, Spring, Rails)</li>
+                        </ul>
+
+                        <h4>4. Pipe and Filter Architecture</h4>
+                        <ul>
+                            <li>Data flows through a sequence of <span class="kw">filters</span> via <span
+                                    class="kw">pipes</span></li>
+                            <li>Each filter transforms data independently</li>
+                            <li>Used in: Compilers, Unix shell pipelines, ETL systems</li>
+                        </ul>
+
+                        <h4>5. Repository (Blackboard) Architecture</h4>
+                        <ul>
+                            <li>Central data store (<span class="kw">repository</span>) shared by all components</li>
+                            <li>Components read/write to shared data store</li>
+                            <li>Used in: IDEs, AI knowledge-based systems</li>
+                        </ul>
+
+                        <h4>6. Event-Driven Architecture</h4>
+                        <ul>
+                            <li>Components communicate via <span class="kw">events</span> (asynchronous)</li>
+                            <li>Event producers and consumers are loosely coupled</li>
+                            <li>Used in: GUI applications, IoT systems, microservices</li>
+                        </ul>
+
+                        <h4>7. Microservices Architecture</h4>
+                        <ul>
+                            <li>Application divided into small, <span class="kw">independently deployable
+                                    services</span></li>
+                            <li>Each service has its own database and communicates via APIs</li>
+                            <li>Used in: Netflix, Amazon, modern cloud applications</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> Layered Architecture Diagram</div>
+                    <div class="diagram-box">
+                        ┌──────────────────────────────────────┐
+                        │ PRESENTATION LAYER (UI) │ ← User interacts here
+                        ├──────────────────────────────────────┤
+                        │ BUSINESS LOGIC LAYER │ ← Rules and processing
+                        ├──────────────────────────────────────┤
+                        │ DATA ACCESS LAYER (DAO) │ ← DB queries
+                        ├──────────────────────────────────────┤
+                        │ DATABASE LAYER │ ← Actual data storage
+                        └──────────────────────────────────────┘
+
+                        Each layer only communicates with the layer directly below it.</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Explain any four software architectural styles with
+                        diagrams. For each, give one real-world example. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 8 ===== -->
+        <div class="topic" id="t8">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">08</div>
+                <div>
+                    <div class="topic-title">UML Diagrams (Use Case, Class, DFD, Sequence, Activity, Component)</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 VERY HOT — Multiple Papers</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">UML (Unified Modeling Language)</span> is a standardized visual language for
+                        describing software systems. DFD is a structured analysis tool (not UML). Together they cover
+                        static structure, behavior, and data flow.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>UML Diagrams Overview</h3>
+
+                        <h4>1. Use Case Diagram</h4>
+                        <ul>
+                            <li>Shows <span class="kw">system functionality</span> from user's perspective</li>
+                            <li>Elements: <span class="kw">Actor</span> (stick figure), <span class="kw">Use Case</span>
+                                (oval), <span class="kw">System Boundary</span> (rectangle), Relationships (include,
+                                extend, generalization)</li>
+                            <li><b>Include:</b> One use case always calls another (mandatory)</li>
+                            <li><b>Extend:</b> Optional extra behavior added to a use case</li>
+                        </ul>
+
+                        <h4>2. Class Diagram</h4>
+                        <ul>
+                            <li>Shows <span class="kw">classes, attributes, methods, and relationships</span> in a
+                                system</li>
+                            <li>Relationships: Association, Aggregation, Composition, Inheritance, Dependency</li>
+                            <li>Most important UML diagram for OOP systems</li>
+                        </ul>
+
+                        <h4>3. DFD (Data Flow Diagram)</h4>
+                        <ul>
+                            <li>Shows how <span class="kw">data flows</span> through a system</li>
+                            <li>Elements: <span class="kw">Process</span> (circle/oval), <span class="kw">External
+                                    Entity</span> (rectangle), <span class="kw">Data Store</span> (open rectangle),
+                                <span class="kw">Data Flow</span> (arrow)
+                            </li>
+                            <li>Level 0 (Context Diagram): Entire system as one process</li>
+                            <li>Level 1: System expanded into sub-processes</li>
+                            <li>Level 2: Further expansion of each Level 1 process</li>
+                        </ul>
+
+                        <h4>4. Sequence Diagram</h4>
+                        <ul>
+                            <li>Shows <span class="kw">interaction between objects over time</span> (chronological
+                                order)</li>
+                            <li>Elements: Objects (boxes at top), Lifelines (dashed vertical lines), Messages
+                                (horizontal arrows)</li>
+                            <li>Activation boxes show when object is active</li>
+                        </ul>
+
+                        <h4>5. Activity Diagram</h4>
+                        <ul>
+                            <li>Shows <span class="kw">workflow / business process</span> flow</li>
+                            <li>Similar to flowchart; shows parallel activities, decision points</li>
+                            <li>Elements: Start node (filled circle), End node (circle in circle), Action (rounded
+                                rectangle), Decision (diamond), Fork/Join (thick bar)</li>
+                        </ul>
+
+                        <h4>6. Component Diagram</h4>
+                        <ul>
+                            <li>Shows <span class="kw">physical components</span> and their dependencies</li>
+                            <li>Elements: Component (rectangle with two small rectangles on side), Interface (circle),
+                                Dependency (dashed arrow)</li>
+                            <li>Used for implementation/deployment planning</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> DFD Level 0 — SFC System (from your
+                        exam)</div>
+                    <div class="diagram-box">
+                        DFD LEVEL 0 (CONTEXT DIAGRAM) — SRM Fee Calculator (SFC)
+
+                        Rank, Branch, Age,
+                        Accommodation,
+                        Meal, Gender
+                        ┌────────┐ ──────────────────────► ┌──────────────────────┐
+                        │ │ │ │
+                        │STUDENT │ │ SFC SYSTEM (0) │
+                        │ (EE) │ ◄────────────────────── │ │
+                        └────────┘ Annual Fee └──────────────────────┘
+
+                        EE = External Entity
+                        (0) = Process 0 (entire system)</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> DFD Level 1 — SFC System</div>
+                    <div class="diagram-box">
+                        DFD LEVEL 1 — SRM Fee Calculator (SFC)
+
+                        STUDENT ──[Rank, Branch, Age, Accommodation, Meal, Gender]──►
+                        │
+                        ▼
+                        ┌───────────────────┐
+                        │ 1.0 Input Data │
+                        │ Validation │
+                        └────────┬──────────┘
+                        │ Valid Inputs
+                        ▼
+                        ┌───────────────────┐
+                        │ 2.0 Tuition Fee │◄── Branch Info ──[D1 Fee Table]
+                        │ Calculation │
+                        └────────┬──────────┘
+                        │ Base Fee
+                        ▼
+                        ┌───────────────────┐
+                        │ 3.0 Discount │◄── Rank, Gender
+                        │ Calculation │
+                        └────────┬──────────┘
+                        │ Discounted Fee
+                        ▼
+                        ┌───────────────────┐
+                        │ 4.0 Hostel & │
+                        │ Meal Addition │◄── Accommodation, Meal
+                        └────────┬──────────┘
+                        │
+                        ▼
+                        ┌───────────────────┐
+                        │ 5.0 Display │──► Annual Fee ──► STUDENT
+                        │ Annual Fee │
+                        └───────────────────┘
+
+                        D1 = Data Store (Fee Table)</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> UML Class Diagram — Author & Book
+                        (from your exam)</div>
+                    <div class="diagram-box">
+                        UML CLASS DIAGRAM — Author and Book System
+
+                        ┌─────────────────────┐ ┌─────────────────────┐
+                        │ Author │ │ Book │
+                        ├─────────────────────┤ ├─────────────────────┤
+                        │ - authorId: int │ │ - bookId: int │
+                        │ - name: String │ writes │ - title: String │
+                        │ - email: String │0..*───1..*│ - ISBN: String │
+                        │ - nationality: String│ │ - price: float │
+                        ├─────────────────────┤ │ - genre: String │
+                        │ + getAuthorInfo() │ ├─────────────────────┤
+                        │ + getBooksWritten() │ │ + getBookInfo() │
+                        │ + addBook() │ │ + getAuthors() │
+                        └─────────────────────┘ └─────────────────────┘
+
+                        Multiplicity: One author may write 0..* books
+                        One book may have 1..* authors
+
+                        ┌──────────────────────────────────────────────────┐
+                        │ Association Class: BookAuthor │
+                        ├──────────────────────────────────────────────────┤
+                        │ - royaltyPercentage: float │
+                        │ - contributionType: String (lead/co-author) │
+                        ├──────────────────────────────────────────────────┤
+                        │ + getRoyalty() │
+                        └──────────────────────────────────────────────────┘</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                    <div class="insight-box"><strong>From Arrear Paper Q8 (10 marks):</strong> "Draw a valid UML class
+                        diagram showing the association between Authors and Books." Also Set 1 Q3 and Set 2 Q4 ask for
+                        DFD Level 0, 1, 2 and Data Dictionary — this is the MOST COMMON 10-mark numerical question!
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Draw Level 0, Level 1, and Level 2 DFDs for a Bank
+                        Interest Rate Calculator (BIRC) system that takes rank, loan amount, age, gender, and family
+                        income as inputs. Also write the data dictionary for BIRC. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 9 ===== -->
+        <div class="topic" id="t9">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">09</div>
+                <div>
+                    <div class="topic-title">Aggregation & Association (UML Relationships)</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 HOT</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Aggregation vs Association in UML</h3>
+
+                        <h4>1. Association</h4>
+                        <ul>
+                            <li>A <span class="kw">general relationship</span> between two classes where one uses or
+                                interacts with another</li>
+                            <li>Both objects have <span class="kw">independent lifecycles</span></li>
+                            <li>Represented by a <span class="kw">solid line</span> between classes</li>
+                            <li>Example: Student <b>attends</b> Course — a student and course exist independently</li>
+                        </ul>
+
+                        <h4>2. Aggregation ("Has-A" weak)</h4>
+                        <ul>
+                            <li>A <span class="kw">whole-part</span> relationship where the part can exist independently
+                            </li>
+                            <li>Represented by <span class="kw">hollow diamond</span> on the "whole" side</li>
+                            <li>If whole is destroyed, part survives</li>
+                            <li>Example: Department <b>has</b> Employees — employee exists even if department is
+                                dissolved</li>
+                        </ul>
+
+                        <h4>3. Composition ("Has-A" strong)</h4>
+                        <ul>
+                            <li>Stronger form of aggregation — part <span class="kw">cannot exist without</span> the
+                                whole</li>
+                            <li>Represented by <span class="kw">filled diamond</span> on the "whole" side</li>
+                            <li>If whole is destroyed, parts are also destroyed</li>
+                            <li>Example: House <b>has</b> Rooms — rooms cannot exist without house</li>
+                        </ul>
+
+                        <h4>4. Inheritance / Generalization ("Is-A")</h4>
+                        <ul>
+                            <li>Child class inherits properties of parent class</li>
+                            <li>Represented by <span class="kw">hollow arrow</span> pointing to parent</li>
+                            <li>Example: Car <b>is-a</b> Vehicle</li>
+                        </ul>
+
+                        <h4>Comparison Table</h4>
+                        <table>
+                            <tr>
+                                <th>Relationship</th>
+                                <th>Symbol</th>
+                                <th>Lifecycle</th>
+                                <th>Example</th>
+                            </tr>
+                            <tr>
+                                <td>Association</td>
+                                <td>Solid line</td>
+                                <td>Independent</td>
+                                <td>Student–Course</td>
+                            </tr>
+                            <tr>
+                                <td>Aggregation</td>
+                                <td>Hollow diamond</td>
+                                <td>Part survives</td>
+                                <td>Dept–Employee</td>
+                            </tr>
+                            <tr>
+                                <td>Composition</td>
+                                <td>Filled diamond</td>
+                                <td>Part destroyed with whole</td>
+                                <td>House–Room</td>
+                            </tr>
+                            <tr>
+                                <td>Inheritance</td>
+                                <td>Hollow arrow</td>
+                                <td>N/A</td>
+                                <td>Car–Vehicle</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> UML Relationship Diagram</div>
+                    <div class="diagram-box">
+                        ASSOCIATION:
+                        [Student] ─────────────────── [Course]
+                        "attends" (0..*)
+
+                        AGGREGATION (weak "has-a"):
+                        [Department] ◇─────────────── [Employee]
+                        "has" (1..*)
+                        (◇ = hollow diamond on "whole" side)
+
+                        COMPOSITION (strong "has-a"):
+                        [House] ◆─────────────────── [Room]
+                        "contains" (1..*)
+                        (◆ = filled diamond on "whole" side)
+
+                        INHERITANCE ("is-a"):
+                        [Animal] ◁─────────────────── [Dog]
+                        (◁ = hollow triangle/arrow pointing to parent)</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p><b>Aggregation vs Composition:</b></p>
+                        <p>🔷 <b>Aggregation</b> = Hollow diamond = WEAK = Part survives alone</p>
+                        <p>🔶 <b>Composition</b> = Filled diamond = STRONG = Part dies with whole</p>
+                        <p style="margin-top:8px"><em>"Empty hollow = empty/weak bond. Filled = full/strong bond"</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> Explain the difference between Aggregation,
+                        Composition, and Association in UML with appropriate diagrams and examples. [6 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 10 ===== -->
+        <div class="topic" id="t10">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">10</div>
+                <div>
+                    <div class="topic-title">White Box & Black Box Testing</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 ARREAR Q10</span>
+                        <span class="tag def">DEFINITIONS</span>
+                        <span class="tag num">TECHNIQUE</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">Black Box Testing</span> tests a system based on its external behavior
+                        (input/output) without knowing internal code. <span class="kw">White Box Testing</span> tests
+                        the internal structure, logic paths, and code branches.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>White Box vs Black Box Testing</h3>
+
+                        <h4>Black Box Testing</h4>
+                        <ul>
+                            <li>Tester has <span class="kw">no knowledge of internal code</span></li>
+                            <li>Tests based on <span class="kw">functional specifications</span></li>
+                            <li>Also called: Behavioral testing, Specification-based testing</li>
+                        </ul>
+
+                        <h4>Black Box Techniques:</h4>
+
+                        <h4>a) Equivalence Partitioning (EP)</h4>
+                        <ul>
+                            <li>Divide input space into <span class="kw">equivalence classes</span> — valid and invalid
+                            </li>
+                            <li>Test one value from each class (representative)</li>
+                            <li>Example: Age input (18–23): Valid class = {18–23}, Invalid = {&lt;18}, Invalid =
+                                {&gt;23}</li>
+                        </ul>
+
+                        <h4>b) Boundary Value Analysis (BVA)</h4>
+                        <ul>
+                            <li>Test at <span class="kw">boundaries</span> of valid ranges (where errors are most
+                                likely)</li>
+                            <li>Test: min, min+1, max-1, max (and below min, above max)</li>
+                            <li>Example: Age 18-23 → Test: 17, 18, 19, 22, 23, 24</li>
+                        </ul>
+
+                        <h4>c) Graph-Based Testing Method</h4>
+                        <ul>
+                            <li>Build a <span class="kw">transaction graph</span> showing nodes (states) and edges
+                                (transitions)</li>
+                            <li>Cover all nodes, edges, and paths in the graph</li>
+                            <li>Types: Transaction flow testing, finite state testing</li>
+                        </ul>
+
+                        <h4>White Box Testing</h4>
+                        <ul>
+                            <li>Tester has <span class="kw">full knowledge of source code</span></li>
+                            <li>Tests internal paths, branches, and conditions</li>
+                            <li>Also called: Glass box, Structural, Code-based testing</li>
+                        </ul>
+
+                        <h4>White Box Techniques:</h4>
+                        <ul>
+                            <li><span class="kw">Statement Coverage</span> — Every statement executed at least once</li>
+                            <li><span class="kw">Branch Coverage</span> — Every TRUE and FALSE branch tested</li>
+                            <li><span class="kw">Path Coverage</span> — All possible paths through code tested</li>
+                            <li><span class="kw">Condition Coverage</span> — Each boolean condition tested true and
+                                false</li>
+                        </ul>
+
+                        <h4>Comparison Table</h4>
+                        <table>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Black Box</th>
+                                <th>White Box</th>
+                            </tr>
+                            <tr>
+                                <td>Knowledge</td>
+                                <td>No internal knowledge</td>
+                                <td>Full code knowledge</td>
+                            </tr>
+                            <tr>
+                                <td>Focus</td>
+                                <td>Functionality/behavior</td>
+                                <td>Code structure/logic</td>
+                            </tr>
+                            <tr>
+                                <td>Done by</td>
+                                <td>Testers/QA</td>
+                                <td>Developers</td>
+                            </tr>
+                            <tr>
+                                <td>Level</td>
+                                <td>System, Acceptance</td>
+                                <td>Unit, Integration</td>
+                            </tr>
+                            <tr>
+                                <td>Technique</td>
+                                <td>EP, BVA, Graph-based</td>
+                                <td>CFG, Cyclomatic</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📐</span> BVA Example — AP Electricity Bill
+                    </div>
+                    <div class="diagram-box">
+                        BVA for Electricity Bill (from your exam paper):
+
+                        Ranges: 1–50, 50–100, 100–150, 150+
+
+                        Boundary Test Cases:
+                        ┌──────────┬────────────┬─────────────────────────────┐
+                        │ Units │ Rate │ BVA Test Values │
+                        ├──────────┼────────────┼─────────────────────────────┤
+                        │ 1–50 │ 3.00 │ Test: 0, 1, 2, 49, 50, 51 │
+                        │ 51–100 │ 3.50 │ Test: 50, 51, 99, 100, 101 │
+                        │ 101–150 │ 4.75 │ Test: 100, 101, 149, 150, 151│
+                        │ 151+ │ 6.50 │ Test: 150, 151, max │
+                        └──────────┴────────────┴─────────────────────────────┘
+
+                        EP (Equivalence Partitioning):
+                        Valid Classes: EC1={1..50}, EC2={51..100}, EC3={101..150}, EC4={151+}
+                        Invalid Classes: EC5={0 or negative}, EC6={non-numeric}</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                    <div class="trick-box">
+                        <p><b>Black Box</b> = You see OUTSIDE only (like a black box flight recorder — you know it
+                            records, not how)</p>
+                        <p><b>White Box</b> = You see INSIDE (glass box — transparent code)</p>
+                        <p>BVA = Test the <b>edges of a fence</b>, not just the middle</p>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                    <div class="practice-box"><strong>Q:</strong> A software receives a student's marks (0–100). Apply
+                        Equivalence Partitioning and Boundary Value Analysis to derive test cases. Also draw a
+                        transaction graph and identify test cases using graph-based testing. [10 marks]</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TOPIC 11 ===== -->
+        <div class="topic" id="t11">
+            <div class="topic-header" onclick="toggle(this)">
+                <div class="topic-num">11</div>
+                <div>
+                    <div class="topic-title">Cyclomatic Complexity & CFG</div>
+                    <div class="topic-tags">
+                        <span class="tag hot">🔥 EVERY PAPER</span>
+                        <span class="tag num">NUMERICAL</span>
+                        <span class="tag dia">DIAGRAM</span>
+                    </div>
+                </div>
+                <div class="expand-icon">▼</div>
+            </div>
+            <div class="topic-body">
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                    <p><span class="kw">Cyclomatic Complexity (V(G))</span> is a metric that measures the number of
+                        linearly independent paths through a program. It's computed from a <span class="kw">Control Flow
+                            Graph (CFG)</span>. Higher complexity = more difficult to test.</p>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                    <div class="exam-box">
+                        <h3>Cyclomatic Complexity</h3>
+
+                        <h4>Definition</h4>
+                        <p>Cyclomatic Complexity (V(G)) measures the <span class="kw">number of linearly independent
+                                paths</span> in a program's CFG. Proposed by <span class="kw">Thomas McCabe
+                                (1976)</span>.</p>
+
+                        <h4>CFG Components</h4>
+                        <ul>
+                            <li><span class="kw">Node</span> — A statement or block of statements</li>
+                            <li><span class="kw">Edge</span> — Control flow between nodes</li>
+                            <li><span class="kw">Predicate Node</span> — A decision node (if, while, for, switch)</li>
+                        </ul>
+
+                        <h4>Three Formulas (memorize all three!)</h4>
+                        <ul>
+                            <li><span class="kw">V(G) = E − N + 2P</span> &nbsp; (E=edges, N=nodes, P=connected
+                                components; usually P=1)</li>
+                            <li><span class="kw">V(G) = P + 1</span> &nbsp; (P = number of predicate/decision nodes)
+                            </li>
+                            <li><span class="kw">V(G) = Number of regions in CFG</span> &nbsp; (including outer region)
+                            </li>
+                        </ul>
+
+                        <h4>Interpretation</h4>
+                        <table>
+                            <tr>
+                                <th>V(G) Value</th>
+                                <th>Risk Level</th>
+                            </tr>
+                            <tr>
+                                <td>1–10</td>
+                                <td>Simple, low risk</td>
+                            </tr>
+                            <tr>
+                                <td>11–20</td>
+                                <td>Moderate complexity</td>
+                            </tr>
+                            <tr>
+                                <td>21–50</td>
+                                <td>High complexity, difficult to test</td>
+                            </tr>
+                            <tr>
+                                <td>&gt;50</td>
+                                <td>Untestable, must redesign</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title"><span class="section-icon">🔢</span> Numerical — Electricity Bill (from
+                        your exam)</div>
+                    <div class="formula-box">
+                        PSEUDOCODE:
+                        1. READ units
+                        2. IF units &lt;= 50 THEN bill = units * 3.00
+                        3. ELSE IF units &lt;= 100 THEN bill = 50*3 + (units-50)*3.50
+                        4. ELSE IF units &lt;= 150 THEN bill = 50*3 + 50*3.5 + (units-100)*4.75
+                        5. ELSE bill = 50*3 + 50*3.5 + 50*4.75 + (units-150)*6.50
+                        6. PRINT bill
+
+                        CFG NODES: N1=Read, N2=if≤50, N3=bill1, N4=if≤100, N5=bill2,
+                        N6=if≤150, N7=bill3, N8=bill4, N9=Print
+
+                        COUNTING:
+                        Nodes (N) = 9
+                        Edges (E) = 12 (draw arrows for each flow)
+                        Predicate Nodes (P) = 3 (three if/else-if conditions)
+
+                        FORMULA 1: V(G) = E - N + 2 = 12 - 9 + 2 = 5
+                        FORMULA 2: V(G) = P + 1 = 3 + 1 = 4 [some may count as 4]
+                        FORMULA 3: Count regions in graph = 4 or 5
+
+                        ✅ ANSWER: V(G) = 4 (or 5 depending on CFG construction)
+
+                        INDEPENDENT PATHS (list them):
+                        Path 1: N1 → N2(T) → N3 → N9 [units ≤ 50]
+                        Path 2: N1 → N2(F) → N4(T) → N5 → N9 [50 < units ≤ 100] Path 3: N1 → N2(F) → N4(F) → N6(T) → N7
+                            → N9 Path 4: N1 → N2(F) → N4(F) → N6(F) → N8 → N9</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📐</span> CFG for Electricity Bill</div>
+                        <div class="diagram-box">
+                            CFG — ELECTRICITY BILL CALCULATOR
+
+                            [N1: READ units]
+                            |
+                            ▼
+                            [N2: units ≤ 50?]
+                            /T \F
+                            ▼ ▼
+                            [N3: bill= [N4: units ≤ 100?]
+                            units*3] /T \F
+                            | ▼ ▼
+                            | [N5: bill= [N6: units ≤ 150?]
+                            | 150+(u-50) /T \F
+                            | *3.5] ▼ ▼
+                            | | [N7: bill= [N8: bill=
+                            | | 325+(u-100) 562.5+(u-150)
+                            | | *4.75] *6.50]
+                            | | | |
+                            \ | | /
+                            ─────────┴──────────┴────────────
+                            |
+                            ▼
+                            [N9: PRINT bill]
+
+                            Edges (E) = 12, Nodes (N) = 9
+                            V(G) = 12 - 9 + 2 = 5</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                        <div class="trick-box">
+                            <p><b>V(G) = E − N + 2</b> → Remember: <span class="mnemonic">"Every Node has 2"</span></p>
+                            <p><b>Quick method:</b> Count IF/WHILE/FOR/SWITCH → Add 1 → That's V(G)</p>
+                            <p>3 IFs → V(G) = 3+1 = 4 ✓</p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                        <div class="insight-box"><strong>Appears in EVERY paper:</strong> Set 1 Q5, Set 2 Q5, Arrear Q1,
+                            CSE306 Q3. Always asks you to: (1) Write pseudocode, (2) Draw CFG, (3) Compute V(G), (4)
+                            List independent paths. Practice the grading system pseudocode — it's the favorite scenario!
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> Write pseudocode for a grade calculator (≥90=O,
+                            ≥80=A+, ≥70=A, ≥60=B, ≥50=C, ≥40=D, else F). Draw its CFG and compute cyclomatic complexity.
+                            List all independent paths. [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TOPIC 12 ===== -->
+            <div class="topic" id="t12">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="topic-num">12</div>
+                    <div>
+                        <div class="topic-title">Unit Testing & Integration Testing</div>
+                        <div class="topic-tags">
+                            <span class="tag def">DEFINITIONS</span>
+                            <span class="tag dia">DIAGRAM</span>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-body">
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                        <div class="exam-box">
+                            <h3>Unit Testing</h3>
+                            <p><span class="kw">Unit Testing</span> is the testing of the <span class="kw">smallest
+                                    testable unit</span> of a program (a function, method, or class) in isolation. Done
+                                by developers using white-box techniques.</p>
+                            <ul>
+                                <li>Tests individual modules independently</li>
+                                <li>Uses <span class="kw">stubs</span> (replacements for called modules) and <span
+                                        class="kw">drivers</span> (replacements for calling modules)</li>
+                                <li>Goal: Verify each unit behaves as specified</li>
+                                <li>Tools: JUnit, NUnit, PyTest</li>
+                            </ul>
+
+                            <h3>Integration Testing</h3>
+                            <p><span class="kw">Integration Testing</span> tests how units <span class="kw">work
+                                    together</span> when combined. Detects interface errors between modules.</p>
+
+                            <h4>Integration Approaches:</h4>
+                            <ul>
+                                <li><span class="kw">Big Bang</span> — All modules integrated at once; difficult to
+                                    isolate errors</li>
+                                <li><span class="kw">Top-Down</span> — Start from main module, integrate downward using
+                                    stubs</li>
+                                <li><span class="kw">Bottom-Up</span> — Start from leaf modules, integrate upward using
+                                    drivers</li>
+                                <li><span class="kw">Sandwich (Hybrid)</span> — Combine top-down and bottom-up</li>
+                            </ul>
+
+                            <h4>Testing Levels (in order)</h4>
+                            <ol>
+                                <li><span class="kw">Unit Testing</span> — Test individual modules</li>
+                                <li><span class="kw">Integration Testing</span> — Test combined modules</li>
+                                <li><span class="kw">System Testing</span> — Test entire system</li>
+                                <li><span class="kw">Acceptance Testing</span> — User validates the system (Alpha &
+                                    Beta)</li>
+                            </ol>
+
+                            <h4>Alpha vs Beta Testing</h4>
+                            <table>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Alpha Testing</th>
+                                    <th>Beta Testing</th>
+                                </tr>
+                                <tr>
+                                    <td>Location</td>
+                                    <td>Developer's site</td>
+                                    <td>Customer's site</td>
+                                </tr>
+                                <tr>
+                                    <td>Testers</td>
+                                    <td>Internal testers</td>
+                                    <td>Real end users</td>
+                                </tr>
+                                <tr>
+                                    <td>Environment</td>
+                                    <td>Controlled/simulated</td>
+                                    <td>Real-world</td>
+                                </tr>
+                                <tr>
+                                    <td>Purpose</td>
+                                    <td>Find critical bugs</td>
+                                    <td>Real-world validation</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                        <div class="trick-box">
+                            <p>Testing Order = <span class="mnemonic">U I S A</span></p>
+                            <p><b>U</b>nit → <b>I</b>ntegration → <b>S</b>ystem → <b>A</b>cceptance</p>
+                            <p style="margin-top:8px"><em>"Unicorns Integrate Systems Anywhere"</em></p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> Compare and contrast Alpha, Beta, and Acceptance
+                            Testing in terms of objectives, stakeholders, and environments. Discuss which type is most
+                            critical for a mission-critical banking application. [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TOPIC 13 ===== -->
+            <div class="topic" id="t13">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="topic-num">13</div>
+                    <div>
+                        <div class="topic-title">Reverse Engineering & Forward Engineering</div>
+                        <div class="topic-tags">
+                            <span class="tag hot">🔥 ARREAR Q3</span>
+                            <span class="tag def">DEFINITIONS</span>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-body">
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                        <div class="exam-box">
+                            <h3>Reverse Engineering & Forward Engineering</h3>
+
+                            <h4>Forward Engineering (Normal Process)</h4>
+                            <p>The traditional process: from <span class="kw">requirements → design → implementation →
+                                    product</span>.</p>
+                            <ul>
+                                <li>Goes from high-level abstraction to low-level implementation</li>
+                                <li>Normal software development lifecycle</li>
+                            </ul>
+
+                            <h4>Reverse Engineering</h4>
+                            <p><span class="kw">Reverse Engineering</span> is the process of analyzing an existing
+                                software system to <span class="kw">extract design/requirements</span> from the code. It
+                                goes from implementation back to design and requirements.</p>
+
+                            <h4>Why is Software Reengineering Necessary?</h4>
+                            <ul>
+                                <li>Legacy systems that lack documentation</li>
+                                <li>Need to <span class="kw">understand code</span> written by others or long ago</li>
+                                <li>Migration to new platforms/technologies</li>
+                                <li>Improving <span class="kw">maintainability</span> and performance</li>
+                                <li>Reducing technical debt</li>
+                            </ul>
+
+                            <h4>Steps in Software Reengineering</h4>
+                            <ol>
+                                <li><span class="kw">Inventory Analysis</span> — Identify all programs to be
+                                    reengineered</li>
+                                <li><span class="kw">Document Restructuring</span> — Create missing or update outdated
+                                    documentation</li>
+                                <li><span class="kw">Reverse Engineering</span> — Extract design from existing code</li>
+                                <li><span class="kw">Code Restructuring</span> — Reorganize/rewrite code for better
+                                    maintainability</li>
+                                <li><span class="kw">Data Restructuring</span> — Normalize and migrate data</li>
+                                <li><span class="kw">Forward Engineering</span> — Rebuild with new design and modern
+                                    tools</li>
+                            </ol>
+
+                            <h4>Refactoring</h4>
+                            <p><span class="kw">Refactoring</span> is improving the internal structure of code without
+                                changing its external behavior. It improves readability, reduces complexity, and removes
+                                code smells.</p>
+                            <ul>
+                                <li>Examples: Rename variables, Extract method, Remove duplicate code</li>
+                                <li>Not a rewrite — same functionality, better structure</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📐</span> Reengineering Process Diagram
+                        </div>
+                        <div class="diagram-box">
+                            SOFTWARE REENGINEERING PROCESS
+
+                            FORWARD ENGINEERING (Normal):
+                            Requirements → Design → Implementation → Product
+                            ─────────────────────────────────────────────────►
+
+                            REVERSE ENGINEERING:
+                            Product → Code Analysis → Design Recovery → Requirements
+                            ◄─────────────────────────────────────────────────
+
+                            REENGINEERING (Full cycle):
+                            Existing Code
+                            |
+                            ▼ (Reverse Engineering)
+                            Recovered Design/Requirements
+                            |
+                            ▼ (Restructuring + Improvement)
+                            New/Better Design
+                            |
+                            ▼ (Forward Engineering)
+                            Improved Software Product</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> Why is software reengineering necessary? Explain
+                            in detail the steps involved in software reengineering with a diagram. [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TOPIC 14 ===== -->
+            <div class="topic" id="t14">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="topic-num">14</div>
+                    <div>
+                        <div class="topic-title">Software Configuration Management (SCM) & Change Management</div>
+                        <div class="topic-tags">
+                            <span class="tag hot">🔥 CSE306 Q6</span>
+                            <span class="tag def">DEFINITIONS</span>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-body">
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                        <p><span class="kw">SCM (Software Configuration Management)</span> is the discipline of tracking
+                            and controlling changes in software. It ensures the integrity and traceability of software
+                            throughout its lifecycle.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                        <div class="exam-box">
+                            <h3>Software Configuration Management (SCM)</h3>
+
+                            <h4>Definition</h4>
+                            <p>SCM is the process of <span class="kw">identifying, organizing, and controlling</span>
+                                modifications to the software system throughout the SDLC. It ensures that changes are
+                                made in an orderly manner.</p>
+
+                            <h4>SCM Activities</h4>
+
+                            <h4>1. Configuration Identification</h4>
+                            <ul>
+                                <li>Identify and label all <span class="kw">Software Configuration Items (SCIs)</span>
+                                </li>
+                                <li>SCIs include: source code, test cases, documentation, executables</li>
+                                <li>Each item gets a unique baseline version number</li>
+                            </ul>
+
+                            <h4>2. Version Control</h4>
+                            <ul>
+                                <li>Track all <span class="kw">versions and revisions</span> of each SCI</li>
+                                <li>Tools: <span class="kw">Git, SVN, CVS, Mercurial</span></li>
+                                <li>Enables rollback to previous versions</li>
+                            </ul>
+
+                            <h4>3. Change Control</h4>
+                            <ul>
+                                <li>Formal process to evaluate, approve, and implement changes</li>
+                                <li>Steps: Change Request → Impact Analysis → Approval → Implementation → Verification
+                                </li>
+                                <li>Managed by <span class="kw">Change Control Board (CCB)</span></li>
+                            </ul>
+
+                            <h4>4. Configuration Audit</h4>
+                            <ul>
+                                <li>Verify that the software matches its documentation and requirements</li>
+                                <li><span class="kw">Functional audit</span> — checks performance; <span
+                                        class="kw">Physical audit</span> — checks completeness</li>
+                            </ul>
+
+                            <h4>5. Reporting / Status Accounting</h4>
+                            <ul>
+                                <li>Maintain records of all SCM activities</li>
+                                <li>Provides visibility into what changed, when, and by whom</li>
+                            </ul>
+
+                            <h4>Change Management Process</h4>
+                            <ol>
+                                <li>Change request submitted</li>
+                                <li>CCB evaluates impact (cost, schedule, risk)</li>
+                                <li>Approved/Rejected decision</li>
+                                <li>If approved: Implement, test, and deploy</li>
+                                <li>Update documentation and baseline</li>
+                            </ol>
+
+                            <h4>Importance of SCM in Project Development Lifecycle</h4>
+                            <ul>
+                                <li>Prevents <span class="kw">unauthorized changes</span></li>
+                                <li>Ensures <span class="kw">traceability</span> — every change tracked</li>
+                                <li>Facilitates <span class="kw">parallel development</span> (branching/merging)</li>
+                                <li>Supports <span class="kw">disaster recovery</span> through version history</li>
+                                <li>Improves team collaboration and reduces conflicts</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                        <div class="trick-box">
+                            <p>SCM Activities = <span class="mnemonic">I V C A R</span></p>
+                            <p><b>I</b>dentification · <b>V</b>ersion Control · <b>C</b>hange Control · <b>A</b>udit ·
+                                <b>R</b>eporting
+                            </p>
+                            <p style="margin-top:8px"><em>"I Version Code And Report"</em></p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                        <div class="insight-box"><strong>CSE306 Q6 (10 marks, 2025):</strong> "Discuss the role and
+                            importance of SCM in ensuring successful management of software projects. How does SCM
+                            support version control, change control, and reporting in a project development lifecycle?"
+                            — Write all 5 activities in detail + change management steps.</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> Explain the five activities of Software
+                            Configuration Management with examples. How does Change Control Board (CCB) help in managing
+                            changes? [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TOPIC 15 ===== -->
+            <div class="topic" id="t15">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="topic-num">15</div>
+                    <div>
+                        <div class="topic-title">Software Quality Assurance (SQA)</div>
+                        <div class="topic-tags">
+                            <span class="tag def">DEFINITIONS</span>
+                            <span class="tag hot">HOT TOPIC</span>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-body">
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                        <p><span class="kw">SQA (Software Quality Assurance)</span> is a planned and systematic set of
+                            activities to ensure that the software development process and products conform to standards
+                            and meet user requirements. It is <em>proactive</em> — preventing defects, not just finding
+                            them.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                        <div class="exam-box">
+                            <h3>Software Quality Assurance (SQA)</h3>
+
+                            <h4>Definition</h4>
+                            <p>SQA is a set of activities that ensures the <span class="kw">processes and
+                                    products</span> used in software development consistently meet defined quality
+                                standards.</p>
+
+                            <h4>SQA vs Testing</h4>
+                            <table>
+                                <tr>
+                                    <th>SQA</th>
+                                    <th>Testing</th>
+                                </tr>
+                                <tr>
+                                    <td>Process-oriented</td>
+                                    <td>Product-oriented</td>
+                                </tr>
+                                <tr>
+                                    <td>Preventive (proactive)</td>
+                                    <td>Reactive (finds defects)</td>
+                                </tr>
+                                <tr>
+                                    <td>Throughout SDLC</td>
+                                    <td>Mainly after coding</td>
+                                </tr>
+                                <tr>
+                                    <td>Done by QA team</td>
+                                    <td>Done by test team</td>
+                                </tr>
+                            </table>
+
+                            <h4>SQA Activities</h4>
+                            <ul>
+                                <li><span class="kw">SQA Plan</span> — Define quality goals, standards, and activities
+                                </li>
+                                <li><span class="kw">Process Definition</span> — Define and enforce standard development
+                                    processes</li>
+                                <li><span class="kw">Formal Technical Reviews (FTR)</span> — Inspect code, design,
+                                    requirements for errors</li>
+                                <li><span class="kw">Software Testing</span> — Systematic testing of all levels</li>
+                                <li><span class="kw">Error Collection and Analysis</span> — Track, analyze, and prevent
+                                    recurrence of defects</li>
+                                <li><span class="kw">Software Metrics</span> — Measure quality quantitatively (defect
+                                    density, code coverage)</li>
+                                <li><span class="kw">Audits</span> — Verify compliance with processes and standards</li>
+                            </ul>
+
+                            <h4>Software Quality Attributes (ISO 25010)</h4>
+                            <ul>
+                                <li><span class="kw">Functionality</span> — Does it do what it should?</li>
+                                <li><span class="kw">Reliability</span> — Does it work consistently?</li>
+                                <li><span class="kw">Usability</span> — Is it easy to use?</li>
+                                <li><span class="kw">Efficiency</span> — Does it perform well?</li>
+                                <li><span class="kw">Maintainability</span> — Can it be easily changed?</li>
+                                <li><span class="kw">Portability</span> — Can it run on different platforms?</li>
+                            </ul>
+
+                            <h4>CMM Levels (Capability Maturity Model)</h4>
+                            <table>
+                                <tr>
+                                    <th>Level</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                </tr>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Initial</td>
+                                    <td>Chaotic, ad-hoc processes</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Managed</td>
+                                    <td>Basic project management</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Defined</td>
+                                    <td>Documented and standardized</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Quantitatively Managed</td>
+                                    <td>Measured and controlled</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Optimizing</td>
+                                    <td>Continuous improvement</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                        <div class="trick-box">
+                            <p>SQA is <b>PROCESS</b>-oriented; Testing is <b>PRODUCT</b>-oriented</p>
+                            <p>Quality Attributes = <span class="mnemonic">F R U E M P</span></p>
+                            <p><b>F</b>unctionality · <b>R</b>eliability · <b>U</b>sability · <b>E</b>fficiency ·
+                                <b>M</b>aintainability · <b>P</b>ortability
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> What is Software Quality Assurance? Explain the
+                            SQA activities and distinguish SQA from Software Testing. List the software quality
+                            attributes as per ISO 25010. [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== TOPIC 16 ===== -->
+            <div class="topic" id="t16">
+                <div class="topic-header" onclick="toggle(this)">
+                    <div class="topic-num">16</div>
+                    <div>
+                        <div class="topic-title">COCOMO Model (Basic, Intermediate, Detailed)</div>
+                        <div class="topic-tags">
+                            <span class="tag hot">🔥 EVERY PAPER — Numerical</span>
+                            <span class="tag num">NUMERICAL</span>
+                        </div>
+                    </div>
+                    <div class="expand-icon">▼</div>
+                </div>
+                <div class="topic-body">
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">💡</span> Concept Explanation</div>
+                        <p><span class="kw">COCOMO (Constructive Cost Model)</span> is a software cost estimation model
+                            proposed by Barry Boehm (1981). It estimates <span class="kw">effort (person-months)</span>
+                            and <span class="kw">development time</span> based on software size (KLOC).</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
+                        <div class="exam-box">
+                            <h3>COCOMO Model</h3>
+
+                            <h4>Project Type Categories</h4>
+                            <table>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Description</th>
+                                    <th>Example</th>
+                                </tr>
+                                <tr>
+                                    <td><span class="kw">Organic</span></td>
+                                    <td>Small, well-understood, familiar team</td>
+                                    <td>Payroll system</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="kw">Semi-Detached</span></td>
+                                    <td>Medium, mixed experience team</td>
+                                    <td>Compiler, DB system</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="kw">Embedded</span></td>
+                                    <td>Complex, tight constraints, new tech</td>
+                                    <td>Real-time OS, Flight control</td>
+                                </tr>
+                            </table>
+
+                            <h3>1. Basic COCOMO</h3>
+                            <p>Uses only size (KLOC) to estimate effort.</p>
+                            <h4>Formulas:</h4>
+                            <ul>
+                                <li><span class="kw">Effort (E) = a × (KLOC)^b &nbsp;person-months</span></li>
+                                <li><span class="kw">Development Time (D) = c × E^d &nbsp;months</span></li>
+                                <li><span class="kw">People Required = E / D</span></li>
+                                <li><span class="kw">Productivity = KLOC / E</span></li>
+                            </ul>
+                            <table>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>a</th>
+                                    <th>b</th>
+                                    <th>c</th>
+                                    <th>d</th>
+                                </tr>
+                                <tr>
+                                    <td>Organic</td>
+                                    <td>2.4</td>
+                                    <td>1.05</td>
+                                    <td>2.5</td>
+                                    <td>0.38</td>
+                                </tr>
+                                <tr>
+                                    <td>Semi-Detached</td>
+                                    <td>3.0</td>
+                                    <td>1.12</td>
+                                    <td>2.5</td>
+                                    <td>0.35</td>
+                                </tr>
+                                <tr>
+                                    <td>Embedded</td>
+                                    <td>3.6</td>
+                                    <td>1.20</td>
+                                    <td>2.5</td>
+                                    <td>0.32</td>
+                                </tr>
+                            </table>
+
+                            <h3>2. Intermediate COCOMO</h3>
+                            <p>Adds <span class="kw">15 cost drivers (EAF)</span> to refine the estimate.</p>
+                            <ul>
+                                <li><span class="kw">E = a × (KLOC)^b × EAF</span></li>
+                                <li>EAF = Product of all 15 cost driver ratings</li>
+                            </ul>
+                            <p>Cost drivers cover: Product attributes (reliability, complexity), Computer attributes
+                                (execution time), Personnel attributes (analyst capability, experience), Project
+                                attributes (modern tools, schedule)</p>
+
+                            <h3>3. Detailed COCOMO</h3>
+                            <p>Applies Intermediate COCOMO separately to each <span class="kw">phase</span>
+                                (requirements, design, coding, testing).</p>
+                            <ul>
+                                <li>Most accurate but most complex</li>
+                                <li>Phase-specific effort multipliers used</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🔢</span> Numerical — Solved Example (from
+                            your CSE306 paper)</div>
+                        <div class="formula-box">
+                            PROBLEM: Embedded COCOMO project, size = 500 KLOC
+                            Developer 1: High experience in application AND programming
+                            Developer 2: Low application experience, High programming experience
+
+                            Embedded COCOMO: a=2.8, b=1.20, c=2.5, d=0.32
+
+                            ──────────────────────────────────────────────
+                            BASIC COCOMO CALCULATION (Common for both):
+                            ──────────────────────────────────────────────
+                            E (Basic) = 2.8 × (500)^1.20
+
+                            Step 1: 500^1.20
+                            = 500^1 × 500^0.2
+                            = 500 × 500^0.2
+                            500^0.2 = e^(0.2 × ln500) = e^(0.2 × 6.215) = e^1.243 ≈ 3.465
+                            = 500 × 3.465 = 1732.5
+
+                            Step 2: E = 2.8 × 1732.5 = 4851 person-months
+
+                            Step 3: D = 2.5 × (4851)^0.32
+                            4851^0.32 = e^(0.32 × ln4851) = e^(0.32 × 8.487) = e^2.716 ≈ 15.12
+                            D = 2.5 × 15.12 = 37.8 months ≈ 38 months
+
+                            ──────────────────────────────────────────────────────
+                            INTERMEDIATE COCOMO — Cost Drivers from your paper:
+                            ──────────────────────────────────────────────────────
+                            Developer 1 (High app + High prog experience):
+                            From Cost Drivers Table:
+                            • Analysis Capability: High → 0.86
+                            • Application Experience: High → 0.91
+                            • S/W Engineer Capability: High → 0.86
+                            • Programming Experience: High → 0.95
+                            EAF₁ = 0.86 × 0.91 × 0.86 × 0.95 ≈ 0.638
+
+                            E₁ = 4851 × 0.638 ≈ 3095 person-months
+
+                            Developer 2 (Low app + High prog experience):
+                            • Analysis Capability: Nominal → 1.00
+                            • Application Experience: Low → 1.13
+                            • S/W Engineer Capability: Nominal → 1.00
+                            • Programming Experience: High → 0.95
+                            EAF₂ = 1.00 × 1.13 × 1.00 × 0.95 ≈ 1.0735
+
+                            E₂ = 4851 × 1.0735 ≈ 5207 person-months
+
+                            CONCLUSION: Developer 1 (experienced) needs less effort (3095 PM)
+                            Developer 2 (less experienced) needs more (5207 PM)</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🔢</span> Function Point Calculation
+                            (AFPs) — From your papers</div>
+                        <div class="formula-box">
+                            EXAMPLE from Set 1 Paper Q6:
+                            EIs=20, EOs=30, EQs=23, ILFs=6, EIFs=3
+                            Weights: EI=3, EO=5, EQ=3, ILF=10, EIF=7
+
+                            STEP 1: UFP = (EI×3) + (EO×5) + (EQ×3) + (ILF×10) + (EIF×7)
+                            = (20×3) + (30×5) + (23×3) + (6×10) + (3×7)
+                            = 60 + 150 + 69 + 60 + 21
+                            UFP = 360
+
+                            STEP 2: VAF Responses (14 factors):
+                            4 factors = "Not Influential" → score = 0 → 4×0 = 0
+                            4 factors = "Significant" → score = 4 → 4×4 = 16
+                            6 factors = "Average" → score = 3 → 6×3 = 18
+                            Total GSC (General System Characteristics) = 0+16+18 = 34
+
+                            STEP 3: CAF = 0.65 + (0.01 × GSC) = 0.65 + (0.01 × 34) = 0.65 + 0.34 = 0.99
+
+                            STEP 4: AFP = UFP × CAF = 360 × 0.99 = 356.4 ≈ 356 Function Points
+
+                            ─────────────────────────────────────────
+                            VAF SCALE (memorize!):
+                            0 = No influence 1 = Incidental
+                            2 = Moderate 3 = Average
+                            4 = Significant 5 = Essential/Strong
+                            ─────────────────────────────────────────</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🧠</span> Memory Trick</div>
+                        <div class="trick-box">
+                            <p>COCOMO Formulas: <span class="mnemonic">E = a·K^b &nbsp;&nbsp; D = c·E^d</span></p>
+                            <p><b>Organic</b> = <b>2.4</b>, 1.05 · <b>2.5</b>, 0.38 → <em>"24 is organic market"</em>
+                            </p>
+                            <p><b>Semi</b> = <b>3.0</b>, 1.12 · <b>2.5</b>, 0.35</p>
+                            <p><b>Embedded</b> = <b>2.8</b>, 1.20 · <b>2.5</b>, 0.32 → <em>NOTE: Embedded has a=2.8 (not
+                                    3.6 in some books — use your paper's table!)</em></p>
+                            <p style="margin-top:8px">FP: <b>UFP → CAF = 0.65 + 0.01×GSC → AFP = UFP × CAF</b></p>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">🎯</span> Exam Pattern Insight</div>
+                        <div class="insight-box"><strong>From EVERY paper:</strong> Set 1 Q6, Set 2 Q6, Arrear Q2,
+                            CSE306 Q5 all have FP/COCOMO numericals. The pattern is always: (1) UFP calculation, (2)
+                            CAF/GSC calculation, (3) AFP = UFP × CAF. For COCOMO: (1) Basic effort + time, (2)
+                            Intermediate with cost drivers. PRACTICE BOTH together — they're often combined in 1
+                            question!</div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title"><span class="section-icon">✏️</span> Practice Question</div>
+                        <div class="practice-box"><strong>Q:</strong> A software project has EI=25, EO=31, EQ=20, ILF=7,
+                            EIF=5 with weights 3,5,6,10,5. 14 VAFs: 4=Not influential(0), 4=Essential(5), 6=Moderate(2).
+                            Calculate UFP, CAF, and AFP. Also for an Embedded COCOMO project of 500 KLOC, compute Effort
+                            and Schedule. [10 marks]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div
+                style="text-align:center; padding: 40px 0; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 20px;">
+                <p>⚡ SE Exam Prep Guide · SRM University AP · CSE305/CSE306</p>
+                <p style="margin-top:6px">Based on End Term May 2024 (Set 1 & 2), Arrear May 2024, End Term May 2025</p>
+                <p style="margin-top:6px; color: var(--accent)">All the best for your exams! 🎓</p>
+            </div>
+
+        </div>
+
+        <script>
+            function toggle(header) {
+                const topic = header.parentElement;
+                topic.classList.toggle('open');
+            }
+
+            // Open all topics by default
+            document.querySelectorAll('.topic').forEach(t => t.classList.add('open'));
+        </script>
+</body>
+
+</html>
