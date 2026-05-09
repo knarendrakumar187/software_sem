@@ -551,12 +551,14 @@
                 padding: 0 20px 24px;
             }
 
-            /* Responsive tables for mobile */
-            table {
-                display: block;
+            /* Responsive tables for mobile via JS wrapper instead */
+            .table-wrapper {
                 overflow-x: auto;
-                white-space: nowrap;
                 -webkit-overflow-scrolling: touch;
+                margin: 10px 0;
+            }
+            table {
+                white-space: nowrap;
             }
 
             .info-grid {
@@ -2149,14 +2151,17 @@
                     <div class="section-title"><span class="section-icon">📐</span> CFG for Electricity Bill</div>
                     <div class="mermaid" style="text-align: center; padding: 20px;">
                         graph TD
-                        N1["N1: READ units"] --> N2{"N2: units <= 50?"} N2 -- T --> N3["N3: bill = units*3"]
-                            N2 -- F --> N4{"N4: units <= 100?"} N4 -- T --> N5["N5: bill = 150+(u-50)*3.5"]
-                                N4 -- F --> N6{"N6: units <= 150?"} N6 -- T --> N7["N7: bill = 325+(u-100)*4.75"]
-                                    N6 -- F --> N8["N8: bill = 562.5+(u-150)*6.50"]
-                                    N3 --> N9["N9: PRINT bill"]
-                                    N5 --> N9
-                                    N7 --> N9
-                                    N8 --> N9
+                        N1["N1: READ units"] --> N2{"N2: units <= 50?"}
+                        N2 -- T --> N3["N3: bill = units*3"]
+                        N2 -- F --> N4{"N4: units <= 100?"}
+                        N4 -- T --> N5["N5: bill = 150+(u-50)*3.5"]
+                        N4 -- F --> N6{"N6: units <= 150?"}
+                        N6 -- T --> N7["N7: bill = 325+(u-100)*4.75"]
+                        N6 -- F --> N8["N8: bill = 562.5+(u-150)*6.50"]
+                        N3 --> N9["N9: PRINT bill"]
+                        N5 --> N9
+                        N7 --> N9
+                        N8 --> N9
                     </div>
                     <p style="text-align: center; font-size: 0.9em; color: var(--muted); margin-top: 10px;">
                         <em>Edges (E) = 12, Nodes (N) = 9 &nbsp; | &nbsp; V(G) = 12 - 9 + 2 = 5</em>
@@ -2971,6 +2976,16 @@
 
         // Open all topics by default
         document.querySelectorAll('.topic').forEach(t => t.classList.add('open'));
+
+        // Wrap tables for mobile responsiveness
+        document.querySelectorAll('table').forEach(table => {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'table-wrapper';
+            wrapper.style.overflowX = 'auto';
+            wrapper.style.width = '100%';
+            table.parentNode.insertBefore(wrapper, table);
+            wrapper.appendChild(table);
+        });
     </script>
 </body>
 
