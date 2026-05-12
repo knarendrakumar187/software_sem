@@ -1449,60 +1449,41 @@
                 <div class="section">
                     <div class="section-title"><span class="section-icon">📝</span> Exam-Ready Answer</div>
                     <div class="exam-box">
-                        <h3>Software Architectural Styles</h3>
+                        <h3>Architectural Design (Technical / Implementation Point of View)</h3>
 
-                        <h4>1. Layered Architecture</h4>
+                        <h4>1. Data-centered architectures</h4>
                         <ul>
-                            <li>System divided into <span class="kw">layers</span> (Presentation → Business Logic → Data
-                                Access → Database)</li>
-                            <li>Each layer only communicates with adjacent layers</li>
-                            <li>Used in: Web applications, OS design</li>
+                            <li>Central data store (<span class="kw">repository</span> or blackboard) is accessed frequently by other components</li>
+                            <li>Promotes integrability; client components can be changed independently</li>
+                            <li>Used in: IDEs, AI knowledge-based systems, DBMS</li>
                         </ul>
 
-                        <h4>2. Client-Server Architecture</h4>
+                        <h4>2. Data flow architectures</h4>
                         <ul>
-                            <li><span class="kw">Client</span> requests services; <span class="kw">Server</span>
-                                provides them</li>
-                            <li>Centralized control; easy to manage</li>
-                            <li>Used in: Web browsers, email systems, ATMs</li>
-                        </ul>
-
-                        <h4>3. MVC (Model-View-Controller)</h4>
-                        <ul>
-                            <li><span class="kw">Model</span> — Data and business logic</li>
-                            <li><span class="kw">View</span> — User interface presentation</li>
-                            <li><span class="kw">Controller</span> — Handles user input, updates Model and View</li>
-                            <li>Used in: Web frameworks (Django, Spring, Rails)</li>
-                        </ul>
-
-                        <h4>4. Pipe and Filter Architecture</h4>
-                        <ul>
-                            <li>Data flows through a sequence of <span class="kw">filters</span> via <span
-                                    class="kw">pipes</span></li>
-                            <li>Each filter transforms data independently</li>
+                            <li>Data flows through a sequence of <span class="kw">filters</span> via <span class="kw">pipes</span></li>
+                            <li>Each filter transforms data independently of upstream or downstream components</li>
                             <li>Used in: Compilers, Unix shell pipelines, ETL systems</li>
                         </ul>
 
-                        <h4>5. Repository (Blackboard) Architecture</h4>
+                        <h4>3. Call and return architectures</h4>
                         <ul>
-                            <li>Central data store (<span class="kw">repository</span>) shared by all components</li>
-                            <li>Components read/write to shared data store</li>
-                            <li>Used in: IDEs, AI knowledge-based systems</li>
+                            <li>Top-down subprogram approach where <span class="kw">main program</span> invokes subprograms</li>
+                            <li>Program structure is highly modular, easy to modify and scale</li>
+                            <li>Used in: Traditional procedural programming, Remote Procedure Calls (RPC)</li>
                         </ul>
 
-                        <h4>6. Event-Driven Architecture</h4>
+                        <h4>4. Object-oriented architectures</h4>
                         <ul>
-                            <li>Components communicate via <span class="kw">events</span> (asynchronous)</li>
-                            <li>Event producers and consumers are loosely coupled</li>
-                            <li>Used in: GUI applications, IoT systems, microservices</li>
+                            <li>System is decomposed into <span class="kw">objects</span> that encapsulate state and behavior</li>
+                            <li>Communication and coordination between components are accomplished via message passing</li>
+                            <li>Used in: Modern desktop applications, Business logic layers</li>
                         </ul>
 
-                        <h4>7. Microservices Architecture</h4>
+                        <h4>5. Layered architectures</h4>
                         <ul>
-                            <li>Application divided into small, <span class="kw">independently deployable
-                                    services</span></li>
-                            <li>Each service has its own database and communicates via APIs</li>
-                            <li>Used in: Netflix, Amazon, modern cloud applications</li>
+                            <li>System divided into <span class="kw">hierarchical layers</span></li>
+                            <li>Each layer only provides services to the layer above it and acts as a client to the layer below it</li>
+                            <li>Used in: Operating systems (e.g., OSI Model), Web applications</li>
                         </ul>
                     </div>
                 </div>
